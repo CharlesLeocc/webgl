@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 5 | Surface shading</title>
+  <style>
+    :root { color-scheme: dark; --ink: #eeeae1; --muted: #c4c5b3; --line: #5f6348; --accent: #f2cd7d; }
+    body { margin: 0; min-height: 100vh; color: var(--ink); background: radial-gradient(ellipse at top right, #41432b, #20221d 70%); font: 1rem/1.5 Georgia, serif; }
+    main { max-width: 60rem; margin: auto; padding: clamp(1rem, 4vw, 2.5rem); }
+    h1 { margin: .25rem 0; font-size: clamp(2rem, 7vw, 4rem); line-height: 1.05; }
+    p { color: var(--muted); }
+    .kicker, output, code { font-family: Consolas, monospace; }
+    .kicker, output { color: var(--accent); }
+    fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: .8rem 0; border: 1px solid var(--line); min-width: 0; }
+    .range { display: grid; gap: .25rem; }
+    input { accent-color: var(--accent); }
+    figure { margin: 0; border: 1px solid var(--line); }
+    canvas { display: block; width: 100%; aspect-ratio: 2.7; background: #171a15; }
+    figcaption { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    figcaption > div { padding: .65rem .8rem; border-top: 1px solid var(--line); }
+    figcaption > div + div { border-left: 1px solid var(--line); }
+    figcaption strong, figcaption output { display: block; }
+    a { color: var(--accent); }
+    .plane-view { position: relative; }
+    .plane-view canvas { aspect-ratio: 1.8; touch-action: none; cursor: grab; }
+    .plane-view canvas:active { cursor: grabbing; }
+    .plane-labels { position: absolute; inset: 0; pointer-events: none; }
+    .plane-labels span {
+      position: absolute; transform: translate(-50%, -50%); background: #171a15;
+      padding: .08rem .25rem; font: .8rem Consolas, monospace; white-space: nowrap;
+    }
+    .plane-labels [hidden] { display: none; }
+    .plane-buttons { display: flex; flex-wrap: wrap; gap: .5rem; }
+    @media (max-width: 36rem) { canvas { aspect-ratio: 1.6; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="kicker">Week 05 / Surface laboratory</p>
+      <h1>Same surface. Two normals.</h1>
+      <p>Toggle the shading layers. Both panels draw the same tilted surface, but only the right panel uses the inverse transpose for its normal.</p>
+      <p><a href="#plane-demo">See the tilted plane and its vectors in 3D</a></p>
+    </header>
+    <fieldset id="layers" disabled>
+      <legend>Shading layers</legend>
+      <label><input id="texture" type="checkbox" checked> Texture</label>
+      <label><input id="diffuse" type="checkbox" checked> Diffuse</label>
+      <label><input id="specular" type="checkbox" checked> Specular</label>
+    </fieldset>
+    <fieldset id="geometry" disabled>
+      <legend>Shared inputs</legend>
+      <label class="range" for="stretch">Scale Y: <output id="stretch-value" for="stretch">1.0</output>
+        <input id="stretch" type="range" min="0.5" max="2" step="0.1" value="1">
+      </label>
+      <label class="range" for="angle">Light angle from +Z: <output id="angle-value" for="angle">-75</output>
+        <input id="angle" type="range" min="-90" max="90" step="5" value="-75">
+      </label>
+    </fieldset>
+    <figure>
+      <canvas id="scene" width="960" height="356" aria-label="Surface rendered with two different normal transformations"></canvas>
+      <figcaption>
+        <div><strong>Direct model scale</strong><output id="direct"></output></div>
+        <div><strong>Inverse transpose</strong><output id="correct"></output></div>
+      </figcaption>
+    </figure>
+    <p id="status" role="status">Starting WebGL...</p>
+    <p>The readouts show the normalized world-space normal and <code>max(dot(N, L), 0)</code>. Light points from the surface toward the source. Turning off texture uses a flat base color; turning off diffuse removes that term without removing the base fill.</p>
+    <section id="plane-demo">
+      <h2>The plane <code>z = y</code> in 3D</h2>
+      <p>Drag to orbit, or choose <strong>YZ cross-section</strong> to look along the X axis and see the plane edge-on. This diagram shows the surface before scaling.</p>
+      <fieldset id="plane-buttons" class="plane-buttons" disabled>
+        <legend>View</legend>
+        <button id="plane-orbit" type="button" aria-pressed="true">3D view</button>
+        <button id="plane-yz" type="button" aria-pressed="false">YZ cross-section</button>
+      </fieldset>
+      <figure>
+        <div class="plane-view">
+          <canvas id="plane-canvas" width="960" height="536" aria-label="Three-dimensional plane z equals y with a tangent and a perpendicular normal"></canvas>
+          <div class="plane-labels" aria-hidden="true">
+            <span id="plane-x">+X</span><span id="plane-y">+Y</span><span id="plane-z">+Z</span>
+            <span id="plane-origin">O</span><span id="plane-t">(0, 1, 1)</span>
+            <span id="plane-n">n = (0, -1, 1)</span>
+          </div>
+        </div>
+      </figure>
+      <p><strong style="color:#ffe196">Gold:</strong> the tangent from the origin to <code>(0, 1, 1)</code>.
+        <strong style="color:#ff9f8b">Coral:</strong> the normal <code>(0, -1, 1)</code>.
+        The bright outline marks the finite patch used above; the larger grid shows its extension.
+        One point does not define a plane: here every point on the plane satisfies <code>z = y</code>.</p>
+      <p id="plane-status" role="status">Starting 3D view...</p>
+    </section>
+  </main>
+  <script type="module" src="./main.js"></script>
+  <script type="module" src="./plane-view.js"></script>
+</body>
+</html>

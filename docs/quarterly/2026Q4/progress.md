@@ -2,7 +2,7 @@
 
 学习路线见[季度计划](plan.md)。
 
-**当前：第 1 至 4 周学习已完成，第 5 周待开始。** 第 4 周以引导 Demo、预测题和完整数据流推导验收；未单独验收代码实现。
+**当前：第 1 至 5 周学习已完成，第 6 周待开始。** 第 5 周通过着色分层预测和法线排错问答；Demo 为引导实现，未单独验收代码实现。
 
 | 完成了什么 | 如何验证 | 证据链接 | 还差什么 |
 |---|---|---|---|
@@ -27,3 +27,8 @@
 | 第 4 周：通过相机移动预测题 | 相机从世界 `Z = 4` 移到 `Z = 5` 时，学习者正确预测青色立方体中心的视空间 `Z` 变为 `-8`，透视下看起来更小；正确判断只有视图矩阵 `V` 需要更新 | [相机与投影实现](../../../projects/webgl-lab/experiments/camera-projection/main.js) | 无 |
 | 第 4 周：区分裁剪范围与物体中心 | 学习者指出裁剪取决于物体实际占据的范围，而非只看中心点；经讲解后正确复述先裁剪再做透视除法 | [远裁剪面对照实验](../../../projects/webgl-lab/experiments/camera-projection/index.html) | 无 |
 | 第 4 周：通过 MVP 与坐标空间综合推导 | 学习者用 `P × V × M` 串起局部、世界、视图和齐次裁剪坐标，正确算出示例的世界坐标 `(4, 0, 0)` 和视空间坐标 `(4, 0, -4)`，并说明裁剪、透视除法、视口映射的顺序；在排错题中正确识别 `gl_Position` 需要裁剪坐标，修正写法经讲解确认 | [坐标读数与着色器实现](../../../projects/webgl-lab/experiments/camera-projection/main.js) | 无 |
+| 第 5 周：完成表面着色与法线矩阵对照 Demo（引导实现） | Chrome 桌面与窄屏像素读回验证三个着色开关；Y 缩放为 `1` 时两侧结果相同，Y 缩放为 `2`、光源方向角为 `30°` 时，直接变换与逆转置变换的漫反射系数分别为 `0.00` 和 `0.55`，画面明暗与读数一致 | [表面着色实验](../../../projects/webgl-lab/experiments/surface-shading/index.html)、[着色器与法线变换源码](../../../projects/webgl-lab/experiments/surface-shading/main.js) | 未单独验收代码实现 |
+| 第 5 周：通过纹理与高光开关预测题 | 学习者正确判断关闭纹理只会移除棋盘格、保留高光；关闭高光只会移除亮斑、保留棋盘格 | [表面着色实验](../../../projects/webgl-lab/experiments/surface-shading/index.html) | 无 |
+| 第 5 周：通过漫反射开关预测题 | 学习者正确判断只关闭漫反射时，基础补光让棋盘格仍可见，高光仍保留 | [片元着色器源码](../../../projects/webgl-lab/experiments/surface-shading/main.js) | 无 |
+| 第 5 周：通过非均匀缩放的法线正交题 | 给定缩放后的切线 `(0, 3, 1)`，学习者正确求出法线的 Y 分量应为 `-1/3`（Z 分量固定为 `1`），使点积为 `0` | [法线变换对照源码](../../../projects/webgl-lab/experiments/surface-shading/main.js) | 无 |
+| 第 5 周：通过法线变换排错题 | 学习者提出用变换后表面切向量与待检查法向量的点积判断是否垂直，并用原法线乘线性部分的逆转置求出新法线 | [切平面与向量演示](../../../projects/webgl-lab/experiments/surface-shading/index.html#plane-demo) | 排错为口头推演，未单独验收实机操作 |
