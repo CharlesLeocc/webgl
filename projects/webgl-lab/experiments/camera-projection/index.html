@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 4 | Camera and projection</title>
+  <style>
+    :root { color-scheme: dark; --ink: #f4ead8; --muted: #cbb8ac; --line: #72544e; --accent: #ffc17e; }
+    body { margin: 0; color: var(--ink); background: radial-gradient(ellipse at top right, #442d2a, #201a22 65%); min-height: 100vh; font: 1rem/1.5 Georgia, serif; }
+    main { max-width: 54rem; margin: auto; padding: clamp(1rem, 4vw, 2.5rem); }
+    h1 { margin: .25rem 0; font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.1; }
+    header p, #status, .note { color: var(--muted); }
+    .kicker, output, code { font-family: Consolas, monospace; }
+    .kicker, output { color: var(--accent); }
+    fieldset { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; border: 1px solid var(--line); margin: 1rem 0; min-width: 0; }
+    label { display: grid; gap: .2rem; }
+    input { accent-color: var(--accent); }
+    figure { margin: 0; border: 1px solid var(--line); }
+    canvas { display: block; width: 100%; aspect-ratio: 2; background: #171d29; }
+    figcaption { padding: .55rem .8rem; border-top: 1px solid var(--line); }
+    .near { color: #ffb06a; } .far { color: #78dcea; }
+    table { width: 100%; border-collapse: collapse; margin: .5rem 0; }
+    th, td { text-align: left; padding: .4rem .5rem; border-bottom: 1px solid var(--line); }
+    h2 { margin: 1rem 0 0; }
+    @media (max-width: 36rem) { canvas { aspect-ratio: 1.25; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="kicker">Week 04 / Projection laboratory</p>
+      <h1>Same size. Different depth.</h1>
+      <p>The cubes are identical. Switch the projection, then move the far plane through the cyan cube to see clipping.</p>
+    </header>
+    <fieldset id="controls" disabled>
+      <legend>Camera controls</legend>
+      <label>Projection
+        <select id="projection"><option value="perspective">Perspective</option><option value="orthographic">Orthographic</option></select>
+      </label>
+      <label for="camera">Camera Z: <output id="camera-value" for="camera">4.0</output>
+        <input id="camera" type="range" min="2.5" max="6" step="0.1" value="4">
+      </label>
+      <label for="far">Far plane distance: <output id="far-value" for="far">10.0</output>
+        <input id="far" type="range" min="1" max="14" step="0.1" value="10">
+      </label>
+    </fieldset>
+    <figure>
+      <canvas id="scene" width="960" height="480" aria-label="Two equal cubes at different depths"></canvas>
+      <figcaption><span class="near">Orange: world Z = 0.</span> &nbsp; <span class="far">Cyan: world Z = -3.</span> &nbsp; Camera looks toward -Z; +X is right, +Y is up.</figcaption>
+    </figure>
+    <p id="status" role="status">Starting WebGL...</p>
+    <h2>Cyan cube center</h2>
+    <table>
+      <tbody>
+        <tr><th scope="row">Local</th><td><code>(0, 0, 0, 1)</code></td></tr>
+        <tr><th scope="row">World (M)</th><td><output id="world"></output></td></tr>
+        <tr><th scope="row">View (V)</th><td><output id="view"></output></td></tr>
+        <tr><th scope="row">Clip (P)</th><td><output id="clip"></output></td></tr>
+        <tr><th scope="row">NDC (divide by w)</th><td><output id="ndc"></output></td></tr>
+      </tbody>
+    </table>
+    <p class="note">Near distance is fixed at 0.5. The coordinate readout tracks the center only; the GPU clips the cube's triangles, not the cube as a single point.</p>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
