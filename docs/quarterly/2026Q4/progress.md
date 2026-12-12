@@ -2,7 +2,7 @@
 
 学习路线见[季度计划](plan.md)。
 
-**当前：第 1 至 6 周学习已完成，第 7 周待开始。** 第 6 周通过多 Pass 数据流、成本与程序化动画问答；Demo 为引导实现，未单独验收代码实现。
+**当前：第 1 至 7 周学习已完成，第 8 周待开始。** 第 7 周通过内置矩阵、场景图矩阵链与材质输出差异排错问答；Demo 为引导实现，未单独验收代码实现。
 
 | 完成了什么 | 如何验证 | 证据链接 | 还差什么 |
 |---|---|---|---|
@@ -36,3 +36,7 @@
 | 第 6 周：通过多 Pass 数据流预测题 | 学习者正确判断第二遍不会重新计算扇形顶点与动画，两遍之间传递的只是纹理中的像素颜色数据，画面模糊源于低分辨率纹理被放大 | [多 Pass 源码](../../../projects/webgl-lab/experiments/framebuffer-post/main.js) | 无 |
 | 第 6 周：通过多 Pass 成本分析题 | 学习者正确算出每帧写入量为两遍像素面积之和，离屏纹理约占 `320×200×4 = 256000` 字节；指出帧缓冲切换、绘制调用与纹理采样也是成本，并说明半分辨率纹理面积是画布的四分之一，升回全分辨率时写入量与显存约增至四倍 | [多 Pass 源码](../../../projects/webgl-lab/experiments/framebuffer-post/main.js) | 无 |
 | 第 6 周：通过程序化动画问答题 | 学习者指出运动唯一随时间变化的输入是 `u_time`，固定时间后画面静止；并对比了无状态的 `位置 = f(时间)` 与依赖历史的累加位移，说明前者漏帧不影响状态，还主动提出 `速度 × 实际时间差` 的改进方向 | [程序化动画顶点着色器](../../../projects/webgl-lab/experiments/framebuffer-post/main.js) | 无 |
+| 第 7 周：完成 Three.js 场景迁移对照 Demo（引导实现） | 将第 4 周立方体场景迁移到固定版本 `three@0.187.0`（浏览器 ES Module、import map、含 `three.core.js` 拆分文件）；Chrome 桌面与窄屏像素读回：内置 Lambert 材质立方体呈橙色 `(255,159,70)` 与青色 `(64,201,240)`，手写 `ShaderMaterial` 切换后同样渲染，视空间 Z 读数 `-7.00` 与第 4 周手算一致；调试中发现新版构建拆分为 `three.module.js` + `three.core.js` 两个文件，缺一会静默加载失败 | [迁移实验](../../../projects/threejs-lab/experiments/scene-migration/index.html)、[场景与手写着色器源码](../../../projects/threejs-lab/experiments/scene-migration/main.js)、[固定版本库文件](../../../projects/threejs-lab/vendor/three-0.187.0/three.module.js) | 未单独验收代码实现 |
+| 第 7 周：通过内置矩阵与方向向量问答题 | 学习者正确对应 `modelViewMatrix = V×M`、`projectionMatrix = P`、`normalMatrix` 为视空间逆转置矩阵，指出声明由 ShaderMaterial 自动补充、数值在 `render()` 时逐物体上传；正确解释相机无旋转时方向向量在世界系与视系数值相同（平移不影响 `w=0` 的方向），并给出相机旋转时用 `transformDirection(camera.matrixWorldInverse)` 变换光源方向的正确写法 | [手写着色器与光源更新源码](../../../projects/threejs-lab/experiments/scene-migration/main.js) | 无 |
+| 第 7 周：通过场景图矩阵链推导题 | 学习者正确预测青色立方体改为橙色子节点后会随父节点公转且保持自转，并指出 `position` 语义变为父节点局部坐标、即使未旋转世界位置也已变为 `(0, 0, -3)`；正确写出 `modelViewMatrix = V × M_orange × M_cyan` 与递归规则 `M_world,子 = M_world,父 × M_local,子`，说明手写时代需每帧自行完成这些乘法再上传 | [场景与动画源码](../../../projects/threejs-lab/experiments/scene-migration/main.js)（父子改为纸面推演） | 无 |
+| 第 7 周：通过材质输出差异排错题 | 学习者指出 Lambert 无高光项、补光与灯光强度不同，仅凭「更亮泛白」无法归因；给出冻结动画相机、逐步加入 `tonemapping_fragment` 与 `colorspace_fragment` 隔离贡献的验证设计，并正确判断 linear→sRGB 会提亮中间调、缺转换应偏暗而非偏亮，输出顺序为先色调映射再色彩空间转换 | [手写着色器源码](../../../projects/threejs-lab/experiments/scene-migration/main.js)（实验设计为纸面方案，未实机执行） | 验证方案未实机执行 |

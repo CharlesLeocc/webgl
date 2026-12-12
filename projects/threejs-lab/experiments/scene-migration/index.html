@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 7 | Migrating the cube scene to Three.js</title>
+  <style>
+    :root { color-scheme: dark; --ink: #efe9dd; --muted: #c3b9ac; --line: #6a5c49; --accent: #ffc46e; }
+    body { margin: 0; min-height: 100vh; color: var(--ink); background: radial-gradient(ellipse at top right, #4b3a2c, #211c17 70%); font: 1rem/1.5 Georgia, serif; }
+    main { max-width: 52rem; margin: auto; padding: clamp(1rem, 4vw, 2.5rem); }
+    h1 { margin: .25rem 0; font-size: clamp(2rem, 7vw, 3.6rem); line-height: 1.05; }
+    h2 { font-size: 1.3rem; margin: 1.4rem 0 .4rem; }
+    p { color: var(--muted); }
+    .kicker, output, code { font-family: Consolas, monospace; }
+    .kicker, output { color: var(--accent); }
+    fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; margin: .8rem 0; border: 1px solid var(--line); min-width: 0; }
+    label.range { display: grid; gap: .2rem; }
+    input { accent-color: var(--accent); }
+    figure { margin: 0; border: 1px solid var(--line); }
+    canvas { display: block; width: 100%; aspect-ratio: 1.6; background: #14110d; }
+    figcaption { padding: .55rem .8rem; border-top: 1px solid var(--line); color: var(--muted); }
+    table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+    th, td { border: 1px solid var(--line); padding: .45rem .6rem; text-align: left; vertical-align: top; }
+    th { color: var(--accent); font-family: Consolas, monospace; font-weight: normal; }
+    td:first-child { color: var(--muted); }
+    .readout { display: flex; flex-wrap: wrap; gap: 1.5rem; margin: .8rem 0; font-family: Consolas, monospace; }
+    .readout strong { color: var(--accent); font-weight: normal; display: block; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="kicker">Week 07 / Three.js migration laboratory</p>
+      <h1>The same scene, less handwriting.</h1>
+      <p>This is the week-4 cube scene rebuilt with Three.js 0.187.0: an orange cube near the origin, a cyan cube farther away, a perspective camera on +Z looking down -Z. Nothing here is new geometry knowledge &mdash; the point is to see exactly which parts of your old code the library now writes for you.</p>
+    </header>
+    <fieldset id="controls" disabled>
+      <legend>Controls</legend>
+      <label><input type="radio" name="material" value="builtin" checked> Built-in Lambert</label>
+      <label><input type="radio" name="material" value="custom"> Hand-written ShaderMaterial</label>
+      <label class="range" for="camera-z">Camera Z: <output id="camera-z-value" for="camera-z">4.0</output>
+        <input id="camera-z" type="range" min="3" max="6" step="0.5" value="4">
+      </label>
+      <label class="range" for="light-angle">Light angle: <output id="light-angle-value" for="light-angle">30&deg;</output>
+        <input id="light-angle" type="range" min="0" max="360" step="10" value="30">
+      </label>
+    </fieldset>
+    <figure>
+      <canvas id="scene" width="640" height="400" aria-label="Two rotating cubes lit either by Three.js built-in material or a hand-written shader"></canvas>
+      <figcaption>Both cubes rotate procedurally around Y. Switching materials keeps geometry, camera and light untouched &mdash; only the shading code changes.</figcaption>
+    </figure>
+    <div class="readout">
+      <div><strong>Cyan cube center, view-space Z</strong><output id="view-z">&mdash;</output></div>
+      <div><strong>Who updates the matrices?</strong><output>Three.js, every frame, inside render()</output></div>
+    </div>
+    <h2>Concept mapping: your handwriting &harr; the library</h2>
+    <table>
+      <tr><th>What you wrote in raw WebGL</th><th>What happens in Three.js</th></tr>
+      <tr><td>Interleaved buffers, vertexAttribPointer, stride/offset</td><td><code>BoxGeometry</code> generates position/normal/uv arrays; the renderer uploads and binds them for you</td></tr>
+      <tr><td>Model matrix M assembled by hand</td><td><code>mesh.position / rotation / scale</code>; composed into <code>matrixWorld</code> during render</td></tr>
+      <tr><td>View matrix V</td><td><code>camera.matrixWorldInverse</code>, refreshed every frame</td></tr>
+      <tr><td>Projection matrix P</td><td><code>camera.projectionMatrix</code>, derived from fov / aspect / near / far</td></tr>
+      <tr><td>gl_Position = P &times; V &times; M &times; position</td><td>The exact same line lives in the built-in shaders &mdash; and in the ShaderMaterial below, written by hand</td></tr>
+      <tr><td>gl.drawArrays per mesh</td><td><code>renderer.render(scene, camera)</code> walks the scene graph and submits draw calls</td></tr>
+      <tr><td>requestAnimationFrame loop</td><td>Still yours. Three.js does not decide when to render</td></tr>
+      <tr><td>Lighting uniforms updated per frame</td><td>Built-in materials do it internally; with ShaderMaterial you update <code>uniforms</code> yourself again</td></tr>
+    </table>
+    <p>Note: because this camera only translates and never rotates, direction vectors are numerically identical in world and view space &mdash; the light angle slider drives both materials with the same vector. That shortcut is deliberate, and it is exam material.</p>
+    <p id="status" role="status">Starting Three.js...</p>
+  </main>
+  <script type="importmap">
+    { "imports": { "three": "../../vendor/three-0.187.0/three.module.js" } }
+  </script>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
