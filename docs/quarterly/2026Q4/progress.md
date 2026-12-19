@@ -2,10 +2,14 @@
 
 学习路线见[季度计划](plan.md)。
 
-**当前：第 1 至 7 周学习已完成，第 8 周待开始。** 第 7 周通过内置矩阵、场景图矩阵链与材质输出差异排错问答；Demo 为引导实现，未单独验收代码实现。
+**当前：第 1 至 8 周学习已完成，第 9 周待开始。** 第 8 周通过执行顺序、排序方向、程序缓存与 Mesh 全程追踪四道问答，验收点达成；帧捕获实证留给第 9 周。
 
 | 完成了什么 | 如何验证 | 证据链接 | 还差什么 |
 |---|---|---|---|
+| 第 8 周：通过渲染执行顺序预测题 | 学习者在看源码前正确排出 `updateMatrixWorld → 视锥剔除 → 排序 → 逐物体计算 modelViewMatrix/normalMatrix → 程序选择` 的顺序，并核对 r187 源码确认：剔除在遍历阶段、排序在遍历后、矩阵在 `renderObject()` 中临绘制前计算、程序经缓存复用 | [`render()` 入口](../../../projects/threejs-lab/vendor/three-0.187.0/three.module.js)（17464 行）、[`projectObject` 遍历与剔除](../../../projects/threejs-lab/vendor/three-0.187.0/three.module.js)（17696、17750 行）、[`renderObject` 矩阵计算](../../../projects/threejs-lab/vendor/three-0.187.0/three.module.js)（17996-17997 行） | 无 |
+| 第 8 周：通过 Mesh 渲染全程追踪题（本周验收） | 学习者完整追踪橙色立方体：`render()` 更新矩阵并建视锥 → `projectObject` 遍历、图层与视锥测试后 push（携带 Mesh、几何体、材质、groupOrder、投影深度 z、分组与相机）→ 排序后 `renderObjects`/`renderObject` 取出并临绘制前计算 `modelViewMatrix` 与 `normalMatrix` → `renderBufferDirect` 中 `setProgram`（17029）、`state.setMaterial`（17031）、`bindingStates.setup`（17081）→ `renderer.render`（17177）→ `gl.drawElements`（4081）；并区分视锥剔除（根本不入队）与遮挡（仍提交 draw call、靠深度测试解决） | 行号经助教逐一核对无误，见 [vendor 源码](../../../projects/threejs-lab/vendor/three-0.187.0/three.module.js) | 帧捕获实证（Spector.js/Performance）留给第 9 周 |
+| 第 8 周：通过程序缓存分析题 | 学习者正确判断共享材质或参数相同的不同材质对象可复用同一程序，颜色等数值走 uniform 不进缓存键；红改蓝只更新 uniform，Lambert 换 Phong 因着色器 ID 变化而换程序变体；并主动指出缓存键还包含蒙皮等对象相关参数，SkinnedMesh 用同一材质也可能需要另一变体 | [`getProgram` 与缓存键源码](../../../projects/threejs-lab/vendor/three-0.187.0/three.module.js)（18033-18082 行） | 无 |
+| 第 8 周：通过排序方向推导题 | 学习者正确说明不透明物体近处先画可利用深度测试减少重复着色与写入（性能），透明物体远处先画是为保证 Alpha 混合叠加顺序（正确性）；并指出物体级排序无法处理透明物体相交时逐像素前后关系不同的局限 | [渲染列表排序源码](../../../projects/threejs-lab/vendor/three-0.187.0/three.module.js)（8006-8008 行） | 无 |
 | 第 1 周：完成两道绘制预测 | 学习者回答片元颜色来自顶点颜色插值，调节亮度只改颜色、不需要重传顶点 | [预测题与实验说明](../../../projects/webgl-lab/experiments/pipeline-check/README.md) | 无 |
 | 第 1 周：独立实现亮度交互三角形 | 学习者确认独立完成渲染闭环，并通过亮度预测与 uniform 设置顺序问答。参考 Demo 的 Chrome WebGL 像素读回结果为：亮度 `1.0`、`0.5`、`0.0` 时中心 RGB 分别为 `(115, 70, 71)`、`(57, 35, 35)`、`(0, 0, 0)`，背景未变；两次调节未增加顶点上传，始终共上传 1 次 | [Day6-7 整合与盲写](../../../Week1/Day6-7/index.html)、[盲写清单与薄弱点记录](../../../Week1/Day6-7/盲写清单与薄弱点记录.md)、[参考 Demo](../../../projects/webgl-lab/experiments/pipeline-check/index.html) | 无 |
 | 第 1 周：通过交错缓冲布局换序题 | 在纸面推导中，给定 `[r, g, b, x, y]`，学习者正确算出两个 stride 都是 20 字节，位置 offset 为 12 字节、颜色 offset 为 0 | [实验源码](../../../projects/webgl-lab/experiments/pipeline-check/main.js) | 无 |
