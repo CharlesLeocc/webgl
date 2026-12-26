@@ -1,0 +1,224 @@
+{
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 2070 SUPER (0x00001E84) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "records": [
+    {
+      "round": 1,
+      "condition": "A",
+      "timestamp": "2026-12-26T04:20:09.492Z",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "viewportCss": "1249x1277",
+      "canvasCss": "640x400",
+      "drawingBuffer": "640x400",
+      "devicePixelRatio": 1,
+      "filter": "LINEAR",
+      "texture": {
+        "format": "RGBA8",
+        "size": 1024,
+        "levels": 11,
+        "baseBytes": 4194304,
+        "mipBytes": 5592404
+      },
+      "cameraTimeSeconds": 0,
+      "drawCallsPerFrame": 1,
+      "trianglesPerFrame": 2,
+      "protocol": "1s warmup, 3s sample; GPU query brackets drawArrays",
+      "raf": {
+        "samples": 539,
+        "avgMs": 5.5553,
+        "p95Ms": 5.7
+      },
+      "gpu": {
+        "disjoint": false,
+        "issued": 540,
+        "skipped": 0,
+        "pendingAtEnd": 0,
+        "samples": 540,
+        "avgMs": 0.0085,
+        "p95Ms": 0.0097
+      }
+    },
+    {
+      "round": 1,
+      "condition": "B",
+      "timestamp": "2026-12-26T04:20:13.542Z",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "viewportCss": "1249x1277",
+      "canvasCss": "640x400",
+      "drawingBuffer": "640x400",
+      "devicePixelRatio": 1,
+      "filter": "LINEAR_MIPMAP_NEAREST",
+      "texture": {
+        "format": "RGBA8",
+        "size": 1024,
+        "levels": 11,
+        "baseBytes": 4194304,
+        "mipBytes": 5592404
+      },
+      "cameraTimeSeconds": 0,
+      "drawCallsPerFrame": 1,
+      "trianglesPerFrame": 2,
+      "protocol": "1s warmup, 3s sample; GPU query brackets drawArrays",
+      "raf": {
+        "samples": 539,
+        "avgMs": 5.5555,
+        "p95Ms": 5.6
+      },
+      "gpu": {
+        "disjoint": false,
+        "issued": 540,
+        "skipped": 0,
+        "pendingAtEnd": 0,
+        "samples": 540,
+        "avgMs": 0.0047,
+        "p95Ms": 0.0057
+      }
+    },
+    {
+      "round": 2,
+      "condition": "B",
+      "timestamp": "2026-12-26T04:20:17.586Z",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "viewportCss": "1249x1277",
+      "canvasCss": "640x400",
+      "drawingBuffer": "640x400",
+      "devicePixelRatio": 1,
+      "filter": "LINEAR_MIPMAP_NEAREST",
+      "texture": {
+        "format": "RGBA8",
+        "size": 1024,
+        "levels": 11,
+        "baseBytes": 4194304,
+        "mipBytes": 5592404
+      },
+      "cameraTimeSeconds": 0,
+      "drawCallsPerFrame": 1,
+      "trianglesPerFrame": 2,
+      "protocol": "1s warmup, 3s sample; GPU query brackets drawArrays",
+      "raf": {
+        "samples": 540,
+        "avgMs": 5.5554,
+        "p95Ms": 5.6
+      },
+      "gpu": {
+        "disjoint": false,
+        "issued": 541,
+        "skipped": 0,
+        "pendingAtEnd": 0,
+        "samples": 541,
+        "avgMs": 0.0048,
+        "p95Ms": 0.0058
+      }
+    },
+    {
+      "round": 2,
+      "condition": "A",
+      "timestamp": "2026-12-26T04:20:21.630Z",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "viewportCss": "1249x1277",
+      "canvasCss": "640x400",
+      "drawingBuffer": "640x400",
+      "devicePixelRatio": 1,
+      "filter": "LINEAR",
+      "texture": {
+        "format": "RGBA8",
+        "size": 1024,
+        "levels": 11,
+        "baseBytes": 4194304,
+        "mipBytes": 5592404
+      },
+      "cameraTimeSeconds": 0,
+      "drawCallsPerFrame": 1,
+      "trianglesPerFrame": 2,
+      "protocol": "1s warmup, 3s sample; GPU query brackets drawArrays",
+      "raf": {
+        "samples": 540,
+        "avgMs": 5.5554,
+        "p95Ms": 5.6
+      },
+      "gpu": {
+        "disjoint": false,
+        "issued": 541,
+        "skipped": 0,
+        "pendingAtEnd": 0,
+        "samples": 541,
+        "avgMs": 0.0089,
+        "p95Ms": 0.0098
+      }
+    },
+    {
+      "round": 3,
+      "condition": "A",
+      "timestamp": "2026-12-26T04:20:25.664Z",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "viewportCss": "1249x1277",
+      "canvasCss": "640x400",
+      "drawingBuffer": "640x400",
+      "devicePixelRatio": 1,
+      "filter": "LINEAR",
+      "texture": {
+        "format": "RGBA8",
+        "size": 1024,
+        "levels": 11,
+        "baseBytes": 4194304,
+        "mipBytes": 5592404
+      },
+      "cameraTimeSeconds": 0,
+      "drawCallsPerFrame": 1,
+      "trianglesPerFrame": 2,
+      "protocol": "1s warmup, 3s sample; GPU query brackets drawArrays",
+      "raf": {
+        "samples": 539,
+        "avgMs": 5.5553,
+        "p95Ms": 5.6
+      },
+      "gpu": {
+        "disjoint": false,
+        "issued": 540,
+        "skipped": 0,
+        "pendingAtEnd": 0,
+        "samples": 540,
+        "avgMs": 0.0089,
+        "p95Ms": 0.0098
+      }
+    },
+    {
+      "round": 3,
+      "condition": "B",
+      "timestamp": "2026-12-26T04:20:29.702Z",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "viewportCss": "1249x1277",
+      "canvasCss": "640x400",
+      "drawingBuffer": "640x400",
+      "devicePixelRatio": 1,
+      "filter": "LINEAR_MIPMAP_NEAREST",
+      "texture": {
+        "format": "RGBA8",
+        "size": 1024,
+        "levels": 11,
+        "baseBytes": 4194304,
+        "mipBytes": 5592404
+      },
+      "cameraTimeSeconds": 0,
+      "drawCallsPerFrame": 1,
+      "trianglesPerFrame": 2,
+      "protocol": "1s warmup, 3s sample; GPU query brackets drawArrays",
+      "raf": {
+        "samples": 539,
+        "avgMs": 5.5555,
+        "p95Ms": 5.6
+      },
+      "gpu": {
+        "disjoint": false,
+        "issued": 540,
+        "skipped": 0,
+        "pendingAtEnd": 0,
+        "samples": 540,
+        "avgMs": 0.0047,
+        "p95Ms": 0.0058
+      }
+    }
+  ],
+  "cpu": "AMD Ryzen 5 3600",
+  "os": "Windows 11",
+  "automation": "Playwright CLI 0.1.27, headed Chrome"
+}

@@ -1,0 +1,299 @@
+{
+  "env": {
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 2070 SUPER (0x00001E84) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "visible": true
+  },
+  "records": [
+    {
+      "round": 1,
+      "condition": "A",
+      "attempt": 1,
+      "valid": true,
+      "timestamp": "2026-12-26T04:26:19.130Z",
+      "threeVersion": "187",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "viewportCss": "1249x1277",
+      "canvasCss": "640x400",
+      "drawingBuffer": "640x400",
+      "devicePixelRatio": 1,
+      "mode": "all-high",
+      "scene": {
+        "nearCount": 100,
+        "farCount": 900,
+        "nearDepth": 12,
+        "farDepth": 24,
+        "radius": 0.22,
+        "fov": 50,
+        "antialias": false
+      },
+      "renderCpu": {
+        "samples": 540,
+        "avgMs": 0.092,
+        "p95Ms": 0.2
+      },
+      "countsLastSampledFrame": {
+        "calls": 1,
+        "triangles": 320000
+      },
+      "protocol": "1s warmup, 3s sample; GPU query brackets the complete renderer.render()",
+      "raf": {
+        "samples": 539,
+        "avgMs": 5.5557,
+        "p95Ms": 5.7
+      },
+      "gpu": {
+        "timer": "EXT_disjoint_timer_query_webgl2",
+        "issued": 540,
+        "skipped": 0,
+        "pendingAtEnd": 0,
+        "disjoint": false,
+        "samples": 540,
+        "avgMs": 0.1572,
+        "p95Ms": 0.0983
+      }
+    },
+    {
+      "round": 1,
+      "condition": "B",
+      "attempt": 1,
+      "valid": true,
+      "timestamp": "2026-12-26T04:26:23.180Z",
+      "threeVersion": "187",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "viewportCss": "1249x1277",
+      "canvasCss": "640x400",
+      "drawingBuffer": "640x400",
+      "devicePixelRatio": 1,
+      "mode": "split",
+      "scene": {
+        "nearCount": 100,
+        "farCount": 900,
+        "nearDepth": 12,
+        "farDepth": 24,
+        "radius": 0.22,
+        "fov": 50,
+        "antialias": false
+      },
+      "renderCpu": {
+        "samples": 540,
+        "avgMs": 0.0867,
+        "p95Ms": 0.2
+      },
+      "countsLastSampledFrame": {
+        "calls": 2,
+        "triangles": 104000
+      },
+      "protocol": "1s warmup, 3s sample; GPU query brackets the complete renderer.render()",
+      "raf": {
+        "samples": 539,
+        "avgMs": 5.5553,
+        "p95Ms": 5.7
+      },
+      "gpu": {
+        "timer": "EXT_disjoint_timer_query_webgl2",
+        "issued": 540,
+        "skipped": 0,
+        "pendingAtEnd": 0,
+        "disjoint": false,
+        "samples": 540,
+        "avgMs": 0.0338,
+        "p95Ms": 0.0348
+      }
+    },
+    {
+      "round": 2,
+      "condition": "B",
+      "attempt": 1,
+      "valid": true,
+      "timestamp": "2026-12-26T04:26:27.213Z",
+      "threeVersion": "187",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "viewportCss": "1249x1277",
+      "canvasCss": "640x400",
+      "drawingBuffer": "640x400",
+      "devicePixelRatio": 1,
+      "mode": "split",
+      "scene": {
+        "nearCount": 100,
+        "farCount": 900,
+        "nearDepth": 12,
+        "farDepth": 24,
+        "radius": 0.22,
+        "fov": 50,
+        "antialias": false
+      },
+      "renderCpu": {
+        "samples": 540,
+        "avgMs": 0.0772,
+        "p95Ms": 0.2
+      },
+      "countsLastSampledFrame": {
+        "calls": 2,
+        "triangles": 104000
+      },
+      "protocol": "1s warmup, 3s sample; GPU query brackets the complete renderer.render()",
+      "raf": {
+        "samples": 539,
+        "avgMs": 5.5553,
+        "p95Ms": 5.7
+      },
+      "gpu": {
+        "timer": "EXT_disjoint_timer_query_webgl2",
+        "issued": 540,
+        "skipped": 0,
+        "pendingAtEnd": 0,
+        "disjoint": false,
+        "samples": 540,
+        "avgMs": 0.0339,
+        "p95Ms": 0.0348
+      }
+    },
+    {
+      "round": 2,
+      "condition": "A",
+      "attempt": 1,
+      "valid": true,
+      "timestamp": "2026-12-26T04:26:31.257Z",
+      "threeVersion": "187",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "viewportCss": "1249x1277",
+      "canvasCss": "640x400",
+      "drawingBuffer": "640x400",
+      "devicePixelRatio": 1,
+      "mode": "all-high",
+      "scene": {
+        "nearCount": 100,
+        "farCount": 900,
+        "nearDepth": 12,
+        "farDepth": 24,
+        "radius": 0.22,
+        "fov": 50,
+        "antialias": false
+      },
+      "renderCpu": {
+        "samples": 540,
+        "avgMs": 0.0481,
+        "p95Ms": 0.1
+      },
+      "countsLastSampledFrame": {
+        "calls": 1,
+        "triangles": 320000
+      },
+      "protocol": "1s warmup, 3s sample; GPU query brackets the complete renderer.render()",
+      "raf": {
+        "samples": 539,
+        "avgMs": 5.5555,
+        "p95Ms": 5.6
+      },
+      "gpu": {
+        "timer": "EXT_disjoint_timer_query_webgl2",
+        "issued": 540,
+        "skipped": 0,
+        "pendingAtEnd": 0,
+        "disjoint": false,
+        "samples": 540,
+        "avgMs": 0.0962,
+        "p95Ms": 0.0975
+      }
+    },
+    {
+      "round": 3,
+      "condition": "A",
+      "attempt": 1,
+      "valid": true,
+      "timestamp": "2026-12-26T04:26:35.296Z",
+      "threeVersion": "187",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "viewportCss": "1249x1277",
+      "canvasCss": "640x400",
+      "drawingBuffer": "640x400",
+      "devicePixelRatio": 1,
+      "mode": "all-high",
+      "scene": {
+        "nearCount": 100,
+        "farCount": 900,
+        "nearDepth": 12,
+        "farDepth": 24,
+        "radius": 0.22,
+        "fov": 50,
+        "antialias": false
+      },
+      "renderCpu": {
+        "samples": 540,
+        "avgMs": 0.0483,
+        "p95Ms": 0.1
+      },
+      "countsLastSampledFrame": {
+        "calls": 1,
+        "triangles": 320000
+      },
+      "protocol": "1s warmup, 3s sample; GPU query brackets the complete renderer.render()",
+      "raf": {
+        "samples": 539,
+        "avgMs": 5.5555,
+        "p95Ms": 5.6
+      },
+      "gpu": {
+        "timer": "EXT_disjoint_timer_query_webgl2",
+        "issued": 540,
+        "skipped": 0,
+        "pendingAtEnd": 0,
+        "disjoint": false,
+        "samples": 540,
+        "avgMs": 0.096,
+        "p95Ms": 0.0974
+      }
+    },
+    {
+      "round": 3,
+      "condition": "B",
+      "attempt": 1,
+      "valid": true,
+      "timestamp": "2026-12-26T04:26:39.335Z",
+      "threeVersion": "187",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "viewportCss": "1249x1277",
+      "canvasCss": "640x400",
+      "drawingBuffer": "640x400",
+      "devicePixelRatio": 1,
+      "mode": "split",
+      "scene": {
+        "nearCount": 100,
+        "farCount": 900,
+        "nearDepth": 12,
+        "farDepth": 24,
+        "radius": 0.22,
+        "fov": 50,
+        "antialias": false
+      },
+      "renderCpu": {
+        "samples": 540,
+        "avgMs": 0.0604,
+        "p95Ms": 0.1
+      },
+      "countsLastSampledFrame": {
+        "calls": 2,
+        "triangles": 104000
+      },
+      "protocol": "1s warmup, 3s sample; GPU query brackets the complete renderer.render()",
+      "raf": {
+        "samples": 539,
+        "avgMs": 5.5555,
+        "p95Ms": 5.6
+      },
+      "gpu": {
+        "timer": "EXT_disjoint_timer_query_webgl2",
+        "issued": 540,
+        "skipped": 0,
+        "pendingAtEnd": 0,
+        "disjoint": false,
+        "samples": 540,
+        "avgMs": 0.0336,
+        "p95Ms": 0.0348
+      }
+    }
+  ],
+  "cpu": "AMD Ryzen 5 3600",
+  "os": "Windows 11",
+  "automation": "Playwright CLI 0.1.27, headed Chrome"
+}

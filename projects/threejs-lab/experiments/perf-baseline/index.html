@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Week 9 | Performance baseline laboratory</title>
+  <title>Weeks 9-10 | Performance laboratory</title>
   <style>
     :root { color-scheme: dark; --ink: #efe9dd; --muted: #c3b9ac; --line: #6a5c49; --accent: #ffc46e; }
     body { margin: 0; min-height: 100vh; color: var(--ink); background: radial-gradient(ellipse at top right, #4b3a2c, #211c17 70%); font: 1rem/1.5 Georgia, serif; }
@@ -31,14 +31,21 @@
 <body>
   <main>
     <header>
-      <p class="kicker">Week 09 / Performance measurement laboratory</p>
+      <p class="kicker">Weeks 09-10 / Performance measurement laboratory</p>
       <h1>Measure before you optimize.</h1>
-      <p>A wall of independently rotating cubes. Every cube is its own Mesh with its own rotation update &mdash; deliberately naive, because this is the baseline you will optimize in weeks 10 and 11. The panel shows what Three.js reports and what the clock reports; they are not the same measurement.</p>
+      <p>Compare independent meshes, instancing, and static merged geometry. Expect one draw call for either batch mode, with the same triangle count. Use Measure to compare build, render, and callback times.</p>
     </header>
     <fieldset id="controls" disabled>
       <legend>Stress controls</legend>
       <label class="range" for="cube-count">Cubes: <output id="cube-count-value" for="cube-count">200</output>
         <input id="cube-count" type="range" min="10" max="6000" step="10" value="200">
+      </label>
+      <label for="draw-mode">Draw mode
+        <select id="draw-mode">
+          <option value="meshes">Independent meshes</option>
+          <option value="instanced">InstancedMesh</option>
+          <option value="merged">Static merged geometry</option>
+        </select>
       </label>
       <label><input id="animate" type="checkbox" checked> Animate rotations</label>
       <label for="resolution">Drawing buffer
@@ -51,7 +58,7 @@
     </fieldset>
     <figure>
       <canvas id="scene" width="640" height="400" aria-label="A wall of rotating cubes used as a performance stress scene"></canvas>
-      <figcaption>Switch to 320&times;200 to draw one quarter as many buffer pixels at the same canvas size. For a comparison, change one setting per run.</figcaption>
+      <figcaption>Turn off rotation before comparing Static merged geometry with InstancedMesh. Switching modes keeps the frozen pose.</figcaption>
     </figure>
     <h2>Live readouts</h2>
     <div class="readout">

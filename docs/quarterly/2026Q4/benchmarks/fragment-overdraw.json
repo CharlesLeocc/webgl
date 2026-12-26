@@ -1,0 +1,501 @@
+{
+  "automation": "Playwright CLI 0.1.27, headed Chrome",
+  "batches": [
+    {
+      "env": {
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 2070 SUPER (0x00001E84) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "visible": true
+      },
+      "records": [
+        {
+          "round": 1,
+          "condition": "A",
+          "attempt": 1,
+          "valid": true,
+          "timestamp": "2026-12-26T03:59:50.096Z",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+          "devicePixelRatio": 1,
+          "viewportCss": "1249x1277",
+          "canvasCss": "560x350",
+          "drawingBuffer": "640x400",
+          "coveredPixels": 256000,
+          "shader": "heavy",
+          "coverage": {
+            "mode": "depth",
+            "layers": 8,
+            "depthTest": true,
+            "depthWrite": true,
+            "blend": false,
+            "alpha": 0.5
+          },
+          "drawCallsPerFrame": 8,
+          "trianglesPerFrame": 8,
+          "protocol": "1s warmup, 3s sample; GPU query brackets all eight draws after the clear",
+          "raf": {
+            "samples": 540,
+            "avgMs": 5.5556,
+            "p95Ms": 5.6
+          },
+          "gpu": {
+            "timer": "EXT_disjoint_timer_query_webgl2",
+            "disjoint": false,
+            "issued": 541,
+            "skipped": 0,
+            "pendingAtEnd": 0,
+            "samples": 541,
+            "avgMs": 0.9188,
+            "p95Ms": 3.586
+          }
+        },
+        {
+          "round": 1,
+          "condition": "B",
+          "attempt": 1,
+          "valid": true,
+          "timestamp": "2026-12-26T03:59:54.146Z",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+          "devicePixelRatio": 1,
+          "viewportCss": "1249x1277",
+          "canvasCss": "560x350",
+          "drawingBuffer": "640x400",
+          "coveredPixels": 256000,
+          "shader": "heavy",
+          "coverage": {
+            "mode": "overwrite",
+            "layers": 8,
+            "depthTest": true,
+            "depthWrite": false,
+            "blend": false,
+            "alpha": 0.5
+          },
+          "drawCallsPerFrame": 8,
+          "trianglesPerFrame": 8,
+          "protocol": "1s warmup, 3s sample; GPU query brackets all eight draws after the clear",
+          "raf": {
+            "samples": 539,
+            "avgMs": 5.5553,
+            "p95Ms": 5.7
+          },
+          "gpu": {
+            "timer": "EXT_disjoint_timer_query_webgl2",
+            "disjoint": false,
+            "issued": 540,
+            "skipped": 0,
+            "pendingAtEnd": 0,
+            "samples": 540,
+            "avgMs": 0.142,
+            "p95Ms": 0.1431
+          }
+        },
+        {
+          "round": 1,
+          "condition": "C",
+          "attempt": 1,
+          "valid": true,
+          "timestamp": "2026-12-26T03:59:58.190Z",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+          "devicePixelRatio": 1,
+          "viewportCss": "1249x1277",
+          "canvasCss": "560x350",
+          "drawingBuffer": "640x400",
+          "coveredPixels": 256000,
+          "shader": "heavy",
+          "coverage": {
+            "mode": "blend",
+            "layers": 8,
+            "depthTest": true,
+            "depthWrite": false,
+            "blend": true,
+            "alpha": 0.5
+          },
+          "drawCallsPerFrame": 8,
+          "trianglesPerFrame": 8,
+          "protocol": "1s warmup, 3s sample; GPU query brackets all eight draws after the clear",
+          "raf": {
+            "samples": 539,
+            "avgMs": 5.5555,
+            "p95Ms": 5.6
+          },
+          "gpu": {
+            "timer": "EXT_disjoint_timer_query_webgl2",
+            "disjoint": false,
+            "issued": 540,
+            "skipped": 0,
+            "pendingAtEnd": 0,
+            "samples": 540,
+            "avgMs": 0.1417,
+            "p95Ms": 0.1428
+          }
+        },
+        {
+          "round": 2,
+          "condition": "B",
+          "attempt": 1,
+          "valid": true,
+          "timestamp": "2026-12-26T04:00:02.235Z",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+          "devicePixelRatio": 1,
+          "viewportCss": "1249x1277",
+          "canvasCss": "560x350",
+          "drawingBuffer": "640x400",
+          "coveredPixels": 256000,
+          "shader": "heavy",
+          "coverage": {
+            "mode": "overwrite",
+            "layers": 8,
+            "depthTest": true,
+            "depthWrite": false,
+            "blend": false,
+            "alpha": 0.5
+          },
+          "drawCallsPerFrame": 8,
+          "trianglesPerFrame": 8,
+          "protocol": "1s warmup, 3s sample; GPU query brackets all eight draws after the clear",
+          "raf": {
+            "samples": 540,
+            "avgMs": 5.5554,
+            "p95Ms": 5.6
+          },
+          "gpu": {
+            "timer": "EXT_disjoint_timer_query_webgl2",
+            "disjoint": false,
+            "issued": 541,
+            "skipped": 0,
+            "pendingAtEnd": 0,
+            "samples": 541,
+            "avgMs": 0.1418,
+            "p95Ms": 0.1429
+          }
+        },
+        {
+          "round": 2,
+          "condition": "C",
+          "attempt": 1,
+          "valid": true,
+          "timestamp": "2026-12-26T04:00:06.268Z",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+          "devicePixelRatio": 1,
+          "viewportCss": "1249x1277",
+          "canvasCss": "560x350",
+          "drawingBuffer": "640x400",
+          "coveredPixels": 256000,
+          "shader": "heavy",
+          "coverage": {
+            "mode": "blend",
+            "layers": 8,
+            "depthTest": true,
+            "depthWrite": false,
+            "blend": true,
+            "alpha": 0.5
+          },
+          "drawCallsPerFrame": 8,
+          "trianglesPerFrame": 8,
+          "protocol": "1s warmup, 3s sample; GPU query brackets all eight draws after the clear",
+          "raf": {
+            "samples": 540,
+            "avgMs": 5.5554,
+            "p95Ms": 5.6
+          },
+          "gpu": {
+            "timer": "EXT_disjoint_timer_query_webgl2",
+            "disjoint": false,
+            "issued": 541,
+            "skipped": 0,
+            "pendingAtEnd": 0,
+            "samples": 541,
+            "avgMs": 0.1419,
+            "p95Ms": 0.143
+          }
+        },
+        {
+          "round": 2,
+          "condition": "A",
+          "attempt": 1,
+          "valid": true,
+          "timestamp": "2026-12-26T04:00:10.301Z",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+          "devicePixelRatio": 1,
+          "viewportCss": "1249x1277",
+          "canvasCss": "560x350",
+          "drawingBuffer": "640x400",
+          "coveredPixels": 256000,
+          "shader": "heavy",
+          "coverage": {
+            "mode": "depth",
+            "layers": 8,
+            "depthTest": true,
+            "depthWrite": true,
+            "blend": false,
+            "alpha": 0.5
+          },
+          "drawCallsPerFrame": 8,
+          "trianglesPerFrame": 8,
+          "protocol": "1s warmup, 3s sample; GPU query brackets all eight draws after the clear",
+          "raf": {
+            "samples": 539,
+            "avgMs": 5.5555,
+            "p95Ms": 5.6
+          },
+          "gpu": {
+            "timer": "EXT_disjoint_timer_query_webgl2",
+            "disjoint": false,
+            "issued": 540,
+            "skipped": 0,
+            "pendingAtEnd": 0,
+            "samples": 540,
+            "avgMs": 0.0213,
+            "p95Ms": 0.0225
+          }
+        },
+        {
+          "round": 3,
+          "condition": "C",
+          "attempt": 1,
+          "valid": true,
+          "timestamp": "2026-12-26T04:00:14.340Z",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+          "devicePixelRatio": 1,
+          "viewportCss": "1249x1277",
+          "canvasCss": "560x350",
+          "drawingBuffer": "640x400",
+          "coveredPixels": 256000,
+          "shader": "heavy",
+          "coverage": {
+            "mode": "blend",
+            "layers": 8,
+            "depthTest": true,
+            "depthWrite": false,
+            "blend": true,
+            "alpha": 0.5
+          },
+          "drawCallsPerFrame": 8,
+          "trianglesPerFrame": 8,
+          "protocol": "1s warmup, 3s sample; GPU query brackets all eight draws after the clear",
+          "raf": {
+            "samples": 540,
+            "avgMs": 5.5554,
+            "p95Ms": 5.6
+          },
+          "gpu": {
+            "timer": "EXT_disjoint_timer_query_webgl2",
+            "disjoint": false,
+            "issued": 541,
+            "skipped": 0,
+            "pendingAtEnd": 0,
+            "samples": 541,
+            "avgMs": 0.1418,
+            "p95Ms": 0.1429
+          }
+        },
+        {
+          "round": 3,
+          "condition": "A",
+          "attempt": 1,
+          "valid": true,
+          "timestamp": "2026-12-26T04:00:18.373Z",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+          "devicePixelRatio": 1,
+          "viewportCss": "1249x1277",
+          "canvasCss": "560x350",
+          "drawingBuffer": "640x400",
+          "coveredPixels": 256000,
+          "shader": "heavy",
+          "coverage": {
+            "mode": "depth",
+            "layers": 8,
+            "depthTest": true,
+            "depthWrite": true,
+            "blend": false,
+            "alpha": 0.5
+          },
+          "drawCallsPerFrame": 8,
+          "trianglesPerFrame": 8,
+          "protocol": "1s warmup, 3s sample; GPU query brackets all eight draws after the clear",
+          "raf": {
+            "samples": 539,
+            "avgMs": 5.5555,
+            "p95Ms": 5.6
+          },
+          "gpu": {
+            "timer": "EXT_disjoint_timer_query_webgl2",
+            "disjoint": false,
+            "issued": 540,
+            "skipped": 0,
+            "pendingAtEnd": 0,
+            "samples": 540,
+            "avgMs": 0.0213,
+            "p95Ms": 0.0225
+          }
+        },
+        {
+          "round": 3,
+          "condition": "B",
+          "attempt": 1,
+          "valid": true,
+          "timestamp": "2026-12-26T04:00:22.418Z",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+          "devicePixelRatio": 1,
+          "viewportCss": "1249x1277",
+          "canvasCss": "560x350",
+          "drawingBuffer": "640x400",
+          "coveredPixels": 256000,
+          "shader": "heavy",
+          "coverage": {
+            "mode": "overwrite",
+            "layers": 8,
+            "depthTest": true,
+            "depthWrite": false,
+            "blend": false,
+            "alpha": 0.5
+          },
+          "drawCallsPerFrame": 8,
+          "trianglesPerFrame": 8,
+          "protocol": "1s warmup, 3s sample; GPU query brackets all eight draws after the clear",
+          "raf": {
+            "samples": 539,
+            "avgMs": 5.5555,
+            "p95Ms": 5.6
+          },
+          "gpu": {
+            "timer": "EXT_disjoint_timer_query_webgl2",
+            "disjoint": false,
+            "issued": 540,
+            "skipped": 0,
+            "pendingAtEnd": 0,
+            "samples": 540,
+            "avgMs": 0.1417,
+            "p95Ms": 0.1429
+          }
+        }
+      ]
+    },
+    {
+      "env": {
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 2070 SUPER (0x00001E84) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "visible": true
+      },
+      "records": [
+        {
+          "round": 4,
+          "condition": "A",
+          "attempt": 1,
+          "valid": true,
+          "timestamp": "2026-12-26T04:00:47.034Z",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+          "devicePixelRatio": 1,
+          "viewportCss": "1249x1277",
+          "canvasCss": "560x350",
+          "drawingBuffer": "640x400",
+          "coveredPixels": 256000,
+          "shader": "heavy",
+          "coverage": {
+            "mode": "depth",
+            "layers": 8,
+            "depthTest": true,
+            "depthWrite": true,
+            "blend": false,
+            "alpha": 0.5
+          },
+          "drawCallsPerFrame": 8,
+          "trianglesPerFrame": 8,
+          "protocol": "1s warmup, 3s sample; GPU query brackets all eight draws after the clear",
+          "raf": {
+            "samples": 539,
+            "avgMs": 5.5555,
+            "p95Ms": 5.6
+          },
+          "gpu": {
+            "timer": "EXT_disjoint_timer_query_webgl2",
+            "disjoint": false,
+            "issued": 540,
+            "skipped": 0,
+            "pendingAtEnd": 0,
+            "samples": 540,
+            "avgMs": 0.9299,
+            "p95Ms": 3.5006
+          }
+        },
+        {
+          "round": 4,
+          "condition": "B",
+          "attempt": 1,
+          "valid": true,
+          "timestamp": "2026-12-26T04:00:51.084Z",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+          "devicePixelRatio": 1,
+          "viewportCss": "1249x1277",
+          "canvasCss": "560x350",
+          "drawingBuffer": "640x400",
+          "coveredPixels": 256000,
+          "shader": "heavy",
+          "coverage": {
+            "mode": "overwrite",
+            "layers": 8,
+            "depthTest": true,
+            "depthWrite": false,
+            "blend": false,
+            "alpha": 0.5
+          },
+          "drawCallsPerFrame": 8,
+          "trianglesPerFrame": 8,
+          "protocol": "1s warmup, 3s sample; GPU query brackets all eight draws after the clear",
+          "raf": {
+            "samples": 540,
+            "avgMs": 5.5554,
+            "p95Ms": 5.7
+          },
+          "gpu": {
+            "timer": "EXT_disjoint_timer_query_webgl2",
+            "disjoint": false,
+            "issued": 541,
+            "skipped": 0,
+            "pendingAtEnd": 0,
+            "samples": 541,
+            "avgMs": 0.1419,
+            "p95Ms": 0.143
+          }
+        },
+        {
+          "round": 4,
+          "condition": "C",
+          "attempt": 1,
+          "valid": true,
+          "timestamp": "2026-12-26T04:00:55.117Z",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+          "devicePixelRatio": 1,
+          "viewportCss": "1249x1277",
+          "canvasCss": "560x350",
+          "drawingBuffer": "640x400",
+          "coveredPixels": 256000,
+          "shader": "heavy",
+          "coverage": {
+            "mode": "blend",
+            "layers": 8,
+            "depthTest": true,
+            "depthWrite": false,
+            "blend": true,
+            "alpha": 0.5
+          },
+          "drawCallsPerFrame": 8,
+          "trianglesPerFrame": 8,
+          "protocol": "1s warmup, 3s sample; GPU query brackets all eight draws after the clear",
+          "raf": {
+            "samples": 539,
+            "avgMs": 5.5555,
+            "p95Ms": 5.6
+          },
+          "gpu": {
+            "timer": "EXT_disjoint_timer_query_webgl2",
+            "disjoint": false,
+            "issued": 540,
+            "skipped": 0,
+            "pendingAtEnd": 0,
+            "samples": 540,
+            "avgMs": 0.1417,
+            "p95Ms": 0.1428
+          }
+        }
+      ]
+    }
+  ]
+}

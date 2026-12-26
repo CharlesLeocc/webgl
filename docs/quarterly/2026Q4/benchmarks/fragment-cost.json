@@ -1,0 +1,382 @@
+{
+  "env": {
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 2070 SUPER (0x00001E84) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "visibility": "visible"
+  },
+  "records": [
+    {
+      "round": 1,
+      "attempt": 1,
+      "valid": true,
+      "timestamp": "2026-12-26T03:52:12.021Z",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "devicePixelRatio": 1,
+      "viewportCss": "1249x1277",
+      "canvasCss": "560x350",
+      "drawingBuffer": "640x400",
+      "coveredPixels": 256000,
+      "shader": "light",
+      "drawCallsPerFrame": 1,
+      "trianglesPerFrame": 1,
+      "protocol": "1s warmup, 3s sample; GPU queries bracket drawArrays only",
+      "raf": {
+        "samples": 539,
+        "avgMs": 5.5555,
+        "p95Ms": 5.6
+      },
+      "gpu": {
+        "timer": "EXT_disjoint_timer_query_webgl2",
+        "disjoint": false,
+        "issued": 540,
+        "skipped": 0,
+        "pendingAtEnd": 0,
+        "samples": 540,
+        "avgMs": 0.003,
+        "p95Ms": 0.0041
+      }
+    },
+    {
+      "round": 1,
+      "attempt": 1,
+      "valid": true,
+      "timestamp": "2026-12-26T03:52:16.076Z",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "devicePixelRatio": 1,
+      "viewportCss": "1249x1277",
+      "canvasCss": "560x350",
+      "drawingBuffer": "320x200",
+      "coveredPixels": 64000,
+      "shader": "light",
+      "drawCallsPerFrame": 1,
+      "trianglesPerFrame": 1,
+      "protocol": "1s warmup, 3s sample; GPU queries bracket drawArrays only",
+      "raf": {
+        "samples": 540,
+        "avgMs": 5.5554,
+        "p95Ms": 5.7
+      },
+      "gpu": {
+        "timer": "EXT_disjoint_timer_query_webgl2",
+        "disjoint": false,
+        "issued": 541,
+        "skipped": 0,
+        "pendingAtEnd": 0,
+        "samples": 541,
+        "avgMs": 0.0009,
+        "p95Ms": 0.002
+      }
+    },
+    {
+      "round": 1,
+      "attempt": 1,
+      "valid": true,
+      "timestamp": "2026-12-26T03:52:20.120Z",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "devicePixelRatio": 1,
+      "viewportCss": "1249x1277",
+      "canvasCss": "560x350",
+      "drawingBuffer": "640x400",
+      "coveredPixels": 256000,
+      "shader": "heavy",
+      "drawCallsPerFrame": 1,
+      "trianglesPerFrame": 1,
+      "protocol": "1s warmup, 3s sample; GPU queries bracket drawArrays only",
+      "raf": {
+        "samples": 539,
+        "avgMs": 5.5555,
+        "p95Ms": 5.6
+      },
+      "gpu": {
+        "timer": "EXT_disjoint_timer_query_webgl2",
+        "disjoint": false,
+        "issued": 540,
+        "skipped": 0,
+        "pendingAtEnd": 0,
+        "samples": 540,
+        "avgMs": 0.0197,
+        "p95Ms": 0.0205
+      }
+    },
+    {
+      "round": 1,
+      "attempt": 1,
+      "valid": true,
+      "timestamp": "2026-12-26T03:52:24.170Z",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "devicePixelRatio": 1,
+      "viewportCss": "1249x1277",
+      "canvasCss": "560x350",
+      "drawingBuffer": "320x200",
+      "coveredPixels": 64000,
+      "shader": "heavy",
+      "drawCallsPerFrame": 1,
+      "trianglesPerFrame": 1,
+      "protocol": "1s warmup, 3s sample; GPU queries bracket drawArrays only",
+      "raf": {
+        "samples": 539,
+        "avgMs": 5.5555,
+        "p95Ms": 5.6
+      },
+      "gpu": {
+        "timer": "EXT_disjoint_timer_query_webgl2",
+        "disjoint": false,
+        "issued": 540,
+        "skipped": 0,
+        "pendingAtEnd": 0,
+        "samples": 540,
+        "avgMs": 0.0069,
+        "p95Ms": 0.0081
+      }
+    },
+    {
+      "round": 2,
+      "attempt": 1,
+      "valid": true,
+      "timestamp": "2026-12-26T03:52:28.215Z",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "devicePixelRatio": 1,
+      "viewportCss": "1249x1277",
+      "canvasCss": "560x350",
+      "drawingBuffer": "640x400",
+      "coveredPixels": 256000,
+      "shader": "heavy",
+      "drawCallsPerFrame": 1,
+      "trianglesPerFrame": 1,
+      "protocol": "1s warmup, 3s sample; GPU queries bracket drawArrays only",
+      "raf": {
+        "samples": 540,
+        "avgMs": 5.5552,
+        "p95Ms": 5.6
+      },
+      "gpu": {
+        "timer": "EXT_disjoint_timer_query_webgl2",
+        "disjoint": false,
+        "issued": 541,
+        "skipped": 0,
+        "pendingAtEnd": 0,
+        "samples": 541,
+        "avgMs": 0.0204,
+        "p95Ms": 0.0206
+      }
+    },
+    {
+      "round": 2,
+      "attempt": 1,
+      "valid": true,
+      "timestamp": "2026-12-26T03:52:32.254Z",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "devicePixelRatio": 1,
+      "viewportCss": "1249x1277",
+      "canvasCss": "560x350",
+      "drawingBuffer": "320x200",
+      "coveredPixels": 64000,
+      "shader": "heavy",
+      "drawCallsPerFrame": 1,
+      "trianglesPerFrame": 1,
+      "protocol": "1s warmup, 3s sample; GPU queries bracket drawArrays only",
+      "raf": {
+        "samples": 539,
+        "avgMs": 5.5555,
+        "p95Ms": 5.6
+      },
+      "gpu": {
+        "timer": "EXT_disjoint_timer_query_webgl2",
+        "disjoint": false,
+        "issued": 540,
+        "skipped": 0,
+        "pendingAtEnd": 0,
+        "samples": 540,
+        "avgMs": 0.0072,
+        "p95Ms": 0.0082
+      }
+    },
+    {
+      "round": 2,
+      "attempt": 1,
+      "valid": true,
+      "timestamp": "2026-12-26T03:52:36.303Z",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "devicePixelRatio": 1,
+      "viewportCss": "1249x1277",
+      "canvasCss": "560x350",
+      "drawingBuffer": "320x200",
+      "coveredPixels": 64000,
+      "shader": "light",
+      "drawCallsPerFrame": 1,
+      "trianglesPerFrame": 1,
+      "protocol": "1s warmup, 3s sample; GPU queries bracket drawArrays only",
+      "raf": {
+        "samples": 540,
+        "avgMs": 5.5554,
+        "p95Ms": 5.7
+      },
+      "gpu": {
+        "timer": "EXT_disjoint_timer_query_webgl2",
+        "disjoint": false,
+        "issued": 541,
+        "skipped": 0,
+        "pendingAtEnd": 0,
+        "samples": 541,
+        "avgMs": 0.0007,
+        "p95Ms": 0.002
+      }
+    },
+    {
+      "round": 2,
+      "attempt": 1,
+      "valid": true,
+      "timestamp": "2026-12-26T03:52:40.348Z",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "devicePixelRatio": 1,
+      "viewportCss": "1249x1277",
+      "canvasCss": "560x350",
+      "drawingBuffer": "640x400",
+      "coveredPixels": 256000,
+      "shader": "light",
+      "drawCallsPerFrame": 1,
+      "trianglesPerFrame": 1,
+      "protocol": "1s warmup, 3s sample; GPU queries bracket drawArrays only",
+      "raf": {
+        "samples": 540,
+        "avgMs": 5.5554,
+        "p95Ms": 5.6
+      },
+      "gpu": {
+        "timer": "EXT_disjoint_timer_query_webgl2",
+        "disjoint": false,
+        "issued": 541,
+        "skipped": 0,
+        "pendingAtEnd": 0,
+        "samples": 541,
+        "avgMs": 0.0029,
+        "p95Ms": 0.0041
+      }
+    },
+    {
+      "round": 3,
+      "attempt": 1,
+      "valid": true,
+      "timestamp": "2026-12-26T03:52:44.387Z",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "devicePixelRatio": 1,
+      "viewportCss": "1249x1277",
+      "canvasCss": "560x350",
+      "drawingBuffer": "320x200",
+      "coveredPixels": 64000,
+      "shader": "light",
+      "drawCallsPerFrame": 1,
+      "trianglesPerFrame": 1,
+      "protocol": "1s warmup, 3s sample; GPU queries bracket drawArrays only",
+      "raf": {
+        "samples": 539,
+        "avgMs": 5.5555,
+        "p95Ms": 5.6
+      },
+      "gpu": {
+        "timer": "EXT_disjoint_timer_query_webgl2",
+        "disjoint": false,
+        "issued": 540,
+        "skipped": 0,
+        "pendingAtEnd": 0,
+        "samples": 540,
+        "avgMs": 0.0006,
+        "p95Ms": 0.002
+      }
+    },
+    {
+      "round": 3,
+      "attempt": 1,
+      "valid": true,
+      "timestamp": "2026-12-26T03:52:48.431Z",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "devicePixelRatio": 1,
+      "viewportCss": "1249x1277",
+      "canvasCss": "560x350",
+      "drawingBuffer": "640x400",
+      "coveredPixels": 256000,
+      "shader": "light",
+      "drawCallsPerFrame": 1,
+      "trianglesPerFrame": 1,
+      "protocol": "1s warmup, 3s sample; GPU queries bracket drawArrays only",
+      "raf": {
+        "samples": 539,
+        "avgMs": 5.5555,
+        "p95Ms": 5.6
+      },
+      "gpu": {
+        "timer": "EXT_disjoint_timer_query_webgl2",
+        "disjoint": false,
+        "issued": 540,
+        "skipped": 0,
+        "pendingAtEnd": 0,
+        "samples": 540,
+        "avgMs": 0.0035,
+        "p95Ms": 0.0041
+      }
+    },
+    {
+      "round": 3,
+      "attempt": 1,
+      "valid": true,
+      "timestamp": "2026-12-26T03:52:52.475Z",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "devicePixelRatio": 1,
+      "viewportCss": "1249x1277",
+      "canvasCss": "560x350",
+      "drawingBuffer": "320x200",
+      "coveredPixels": 64000,
+      "shader": "heavy",
+      "drawCallsPerFrame": 1,
+      "trianglesPerFrame": 1,
+      "protocol": "1s warmup, 3s sample; GPU queries bracket drawArrays only",
+      "raf": {
+        "samples": 540,
+        "avgMs": 5.5554,
+        "p95Ms": 5.6
+      },
+      "gpu": {
+        "timer": "EXT_disjoint_timer_query_webgl2",
+        "disjoint": false,
+        "issued": 541,
+        "skipped": 0,
+        "pendingAtEnd": 0,
+        "samples": 541,
+        "avgMs": 0.0072,
+        "p95Ms": 0.0081
+      }
+    },
+    {
+      "round": 3,
+      "attempt": 1,
+      "valid": true,
+      "timestamp": "2026-12-26T03:52:56.520Z",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "devicePixelRatio": 1,
+      "viewportCss": "1249x1277",
+      "canvasCss": "560x350",
+      "drawingBuffer": "640x400",
+      "coveredPixels": 256000,
+      "shader": "heavy",
+      "drawCallsPerFrame": 1,
+      "trianglesPerFrame": 1,
+      "protocol": "1s warmup, 3s sample; GPU queries bracket drawArrays only",
+      "raf": {
+        "samples": 540,
+        "avgMs": 5.5554,
+        "p95Ms": 5.6
+      },
+      "gpu": {
+        "timer": "EXT_disjoint_timer_query_webgl2",
+        "disjoint": false,
+        "issued": 541,
+        "skipped": 0,
+        "pendingAtEnd": 0,
+        "samples": 541,
+        "avgMs": 0.0204,
+        "p95Ms": 0.0207
+      }
+    }
+  ],
+  "automation": "Playwright CLI 0.1.27, headed Chrome",
+  "cpu": "AMD Ryzen 5 3600"
+}

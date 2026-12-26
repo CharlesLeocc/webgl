@@ -1,0 +1,1256 @@
+{
+  "hardware": "ANGLE (NVIDIA, NVIDIA GeForce RTX 2070 SUPER (0x00001E84) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "records": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-26T04:30:50.831Z",
+      "threeVersion": "187",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "viewportCss": "1249x1277",
+      "canvasCss": "640x400",
+      "drawingBuffer": "640x400",
+      "devicePixelRatio": 1,
+      "mode": "all-high",
+      "track": "cross",
+      "trajectory": {
+        "seconds": 6,
+        "testSpheres": 100,
+        "backgroundSpheres": 900,
+        "diameterRangePx": [
+          13.5,
+          27
+        ],
+        "thresholdsPx": [],
+        "initialLevel": "high"
+      },
+      "scene": {
+        "nearCount": 100,
+        "farCount": 900,
+        "nearDepth": 12,
+        "farDepth": 24,
+        "radius": 0.22,
+        "fov": 50,
+        "antialias": false
+      },
+      "renderCpu": {
+        "samples": 1075,
+        "avgMs": 0.0903,
+        "p95Ms": 0.2
+      },
+      "callbackCpu": {
+        "samples": 1075,
+        "avgMs": 0.1316,
+        "p95Ms": 0.3
+      },
+      "selectionCpu": {
+        "samples": 0,
+        "avgMs": null,
+        "p95Ms": null
+      },
+      "batchUpdateCpu": {
+        "samples": 0,
+        "avgMs": null,
+        "p95Ms": null
+      },
+      "switchingFrameUpdateCpu": {
+        "samples": 0,
+        "avgMs": null,
+        "p95Ms": null
+      },
+      "totalSwitches": 0,
+      "peakSwitchesPerFrame": 0,
+      "switchEvents": [],
+      "lowCountRange": [
+        0,
+        0
+      ],
+      "countsLastSampledFrame": {
+        "calls": 1,
+        "triangles": 320000
+      },
+      "protocol": "1s warmup, 6s trajectory; GPU query brackets renderer.render(), including instance uploads",
+      "raf": {
+        "samples": 1074,
+        "avgMs": 5.5866,
+        "p95Ms": 5.6
+      },
+      "gpu": {
+        "timer": "EXT_disjoint_timer_query_webgl2",
+        "issued": 1075,
+        "skipped": 0,
+        "pendingAtEnd": 0,
+        "disjoint": false,
+        "samples": 1075,
+        "avgMs": 0.0959,
+        "p95Ms": 0.0968
+      }
+    },
+    {
+      "round": 1,
+      "timestamp": "2026-12-26T04:30:57.897Z",
+      "threeVersion": "187",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "viewportCss": "1249x1277",
+      "canvasCss": "640x400",
+      "drawingBuffer": "640x400",
+      "devicePixelRatio": 1,
+      "mode": "hysteresis",
+      "track": "cross",
+      "trajectory": {
+        "seconds": 6,
+        "testSpheres": 100,
+        "backgroundSpheres": 900,
+        "diameterRangePx": [
+          13.5,
+          27
+        ],
+        "thresholdsPx": [
+          20,
+          24
+        ],
+        "initialLevel": "low"
+      },
+      "scene": {
+        "nearCount": 100,
+        "farCount": 900,
+        "nearDepth": 12,
+        "farDepth": 24,
+        "radius": 0.22,
+        "fov": 50,
+        "antialias": false
+      },
+      "renderCpu": {
+        "samples": 1081,
+        "avgMs": 0.0698,
+        "p95Ms": 0.2
+      },
+      "callbackCpu": {
+        "samples": 1081,
+        "avgMs": 0.15,
+        "p95Ms": 0.2
+      },
+      "selectionCpu": {
+        "samples": 1081,
+        "avgMs": 0.0448,
+        "p95Ms": 0.1
+      },
+      "batchUpdateCpu": {
+        "samples": 1081,
+        "avgMs": 0.0002,
+        "p95Ms": 0
+      },
+      "switchingFrameUpdateCpu": {
+        "samples": 2,
+        "avgMs": 0.1,
+        "p95Ms": 0.1
+      },
+      "totalSwitches": 200,
+      "peakSwitchesPerFrame": 100,
+      "switchEvents": [
+        {
+          "seconds": 2.066700000000001,
+          "diameter": 24.024747433503983,
+          "switches": 100,
+          "high": 100,
+          "low": 900
+        },
+        {
+          "seconds": 4.5387,
+          "diameter": 19.976520694476896,
+          "switches": 100,
+          "high": 0,
+          "low": 1000
+        }
+      ],
+      "lowCountRange": [
+        900,
+        1000
+      ],
+      "countsLastSampledFrame": {
+        "calls": 1,
+        "triangles": 80000
+      },
+      "protocol": "1s warmup, 6s trajectory; GPU query brackets renderer.render(), including instance uploads",
+      "raf": {
+        "samples": 1080,
+        "avgMs": 5.5554,
+        "p95Ms": 5.6
+      },
+      "gpu": {
+        "timer": "EXT_disjoint_timer_query_webgl2",
+        "issued": 1081,
+        "skipped": 0,
+        "pendingAtEnd": 0,
+        "disjoint": false,
+        "samples": 1081,
+        "avgMs": 0.0299,
+        "p95Ms": 0.0349
+      }
+    },
+    {
+      "round": 2,
+      "timestamp": "2026-12-26T04:31:04.942Z",
+      "threeVersion": "187",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "viewportCss": "1249x1277",
+      "canvasCss": "640x400",
+      "drawingBuffer": "640x400",
+      "devicePixelRatio": 1,
+      "mode": "hysteresis",
+      "track": "cross",
+      "trajectory": {
+        "seconds": 6,
+        "testSpheres": 100,
+        "backgroundSpheres": 900,
+        "diameterRangePx": [
+          13.5,
+          27
+        ],
+        "thresholdsPx": [
+          20,
+          24
+        ],
+        "initialLevel": "low"
+      },
+      "scene": {
+        "nearCount": 100,
+        "farCount": 900,
+        "nearDepth": 12,
+        "farDepth": 24,
+        "radius": 0.22,
+        "fov": 50,
+        "antialias": false
+      },
+      "renderCpu": {
+        "samples": 1080,
+        "avgMs": 0.0671,
+        "p95Ms": 0.2
+      },
+      "callbackCpu": {
+        "samples": 1080,
+        "avgMs": 0.1486,
+        "p95Ms": 0.3
+      },
+      "selectionCpu": {
+        "samples": 1080,
+        "avgMs": 0.0447,
+        "p95Ms": 0.1
+      },
+      "batchUpdateCpu": {
+        "samples": 1080,
+        "avgMs": 0,
+        "p95Ms": 0
+      },
+      "switchingFrameUpdateCpu": {
+        "samples": 2,
+        "avgMs": 0,
+        "p95Ms": 0
+      },
+      "totalSwitches": 200,
+      "peakSwitchesPerFrame": 100,
+      "switchEvents": [
+        {
+          "seconds": 2.066800000000001,
+          "diameter": 24.02533341113584,
+          "switches": 100,
+          "high": 100,
+          "low": 900
+        },
+        {
+          "seconds": 4.5389,
+          "diameter": 19.975108144577064,
+          "switches": 100,
+          "high": 0,
+          "low": 1000
+        }
+      ],
+      "lowCountRange": [
+        900,
+        1000
+      ],
+      "countsLastSampledFrame": {
+        "calls": 1,
+        "triangles": 80000
+      },
+      "protocol": "1s warmup, 6s trajectory; GPU query brackets renderer.render(), including instance uploads",
+      "raf": {
+        "samples": 1079,
+        "avgMs": 5.5555,
+        "p95Ms": 5.7
+      },
+      "gpu": {
+        "timer": "EXT_disjoint_timer_query_webgl2",
+        "issued": 1080,
+        "skipped": 0,
+        "pendingAtEnd": 0,
+        "disjoint": false,
+        "samples": 1080,
+        "avgMs": 0.03,
+        "p95Ms": 0.0349
+      }
+    },
+    {
+      "round": 2,
+      "timestamp": "2026-12-26T04:31:11.986Z",
+      "threeVersion": "187",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "viewportCss": "1249x1277",
+      "canvasCss": "640x400",
+      "drawingBuffer": "640x400",
+      "devicePixelRatio": 1,
+      "mode": "all-high",
+      "track": "cross",
+      "trajectory": {
+        "seconds": 6,
+        "testSpheres": 100,
+        "backgroundSpheres": 900,
+        "diameterRangePx": [
+          13.5,
+          27
+        ],
+        "thresholdsPx": [],
+        "initialLevel": "high"
+      },
+      "scene": {
+        "nearCount": 100,
+        "farCount": 900,
+        "nearDepth": 12,
+        "farDepth": 24,
+        "radius": 0.22,
+        "fov": 50,
+        "antialias": false
+      },
+      "renderCpu": {
+        "samples": 1081,
+        "avgMs": 0.071,
+        "p95Ms": 0.2
+      },
+      "callbackCpu": {
+        "samples": 1081,
+        "avgMs": 0.101,
+        "p95Ms": 0.2
+      },
+      "selectionCpu": {
+        "samples": 0,
+        "avgMs": null,
+        "p95Ms": null
+      },
+      "batchUpdateCpu": {
+        "samples": 0,
+        "avgMs": null,
+        "p95Ms": null
+      },
+      "switchingFrameUpdateCpu": {
+        "samples": 0,
+        "avgMs": null,
+        "p95Ms": null
+      },
+      "totalSwitches": 0,
+      "peakSwitchesPerFrame": 0,
+      "switchEvents": [],
+      "lowCountRange": [
+        0,
+        0
+      ],
+      "countsLastSampledFrame": {
+        "calls": 1,
+        "triangles": 320000
+      },
+      "protocol": "1s warmup, 6s trajectory; GPU query brackets renderer.render(), including instance uploads",
+      "raf": {
+        "samples": 1080,
+        "avgMs": 5.5555,
+        "p95Ms": 5.6
+      },
+      "gpu": {
+        "timer": "EXT_disjoint_timer_query_webgl2",
+        "issued": 1081,
+        "skipped": 0,
+        "pendingAtEnd": 0,
+        "disjoint": false,
+        "samples": 1081,
+        "avgMs": 0.0957,
+        "p95Ms": 0.0963
+      }
+    },
+    {
+      "round": 3,
+      "timestamp": "2026-12-26T04:31:19.030Z",
+      "threeVersion": "187",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "viewportCss": "1249x1277",
+      "canvasCss": "640x400",
+      "drawingBuffer": "640x400",
+      "devicePixelRatio": 1,
+      "mode": "all-high",
+      "track": "cross",
+      "trajectory": {
+        "seconds": 6,
+        "testSpheres": 100,
+        "backgroundSpheres": 900,
+        "diameterRangePx": [
+          13.5,
+          27
+        ],
+        "thresholdsPx": [],
+        "initialLevel": "high"
+      },
+      "scene": {
+        "nearCount": 100,
+        "farCount": 900,
+        "nearDepth": 12,
+        "farDepth": 24,
+        "radius": 0.22,
+        "fov": 50,
+        "antialias": false
+      },
+      "renderCpu": {
+        "samples": 1081,
+        "avgMs": 0.0747,
+        "p95Ms": 0.2
+      },
+      "callbackCpu": {
+        "samples": 1081,
+        "avgMs": 0.1092,
+        "p95Ms": 0.2
+      },
+      "selectionCpu": {
+        "samples": 0,
+        "avgMs": null,
+        "p95Ms": null
+      },
+      "batchUpdateCpu": {
+        "samples": 0,
+        "avgMs": null,
+        "p95Ms": null
+      },
+      "switchingFrameUpdateCpu": {
+        "samples": 0,
+        "avgMs": null,
+        "p95Ms": null
+      },
+      "totalSwitches": 0,
+      "peakSwitchesPerFrame": 0,
+      "switchEvents": [],
+      "lowCountRange": [
+        0,
+        0
+      ],
+      "countsLastSampledFrame": {
+        "calls": 1,
+        "triangles": 320000
+      },
+      "protocol": "1s warmup, 6s trajectory; GPU query brackets renderer.render(), including instance uploads",
+      "raf": {
+        "samples": 1080,
+        "avgMs": 5.5554,
+        "p95Ms": 5.6
+      },
+      "gpu": {
+        "timer": "EXT_disjoint_timer_query_webgl2",
+        "issued": 1081,
+        "skipped": 0,
+        "pendingAtEnd": 0,
+        "disjoint": false,
+        "samples": 1081,
+        "avgMs": 0.0958,
+        "p95Ms": 0.0964
+      }
+    },
+    {
+      "round": 3,
+      "timestamp": "2026-12-26T04:31:26.075Z",
+      "threeVersion": "187",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "viewportCss": "1249x1277",
+      "canvasCss": "640x400",
+      "drawingBuffer": "640x400",
+      "devicePixelRatio": 1,
+      "mode": "hysteresis",
+      "track": "cross",
+      "trajectory": {
+        "seconds": 6,
+        "testSpheres": 100,
+        "backgroundSpheres": 900,
+        "diameterRangePx": [
+          13.5,
+          27
+        ],
+        "thresholdsPx": [
+          20,
+          24
+        ],
+        "initialLevel": "low"
+      },
+      "scene": {
+        "nearCount": 100,
+        "farCount": 900,
+        "nearDepth": 12,
+        "farDepth": 24,
+        "radius": 0.22,
+        "fov": 50,
+        "antialias": false
+      },
+      "renderCpu": {
+        "samples": 1081,
+        "avgMs": 0.0832,
+        "p95Ms": 0.2
+      },
+      "callbackCpu": {
+        "samples": 1081,
+        "avgMs": 0.1698,
+        "p95Ms": 0.3
+      },
+      "selectionCpu": {
+        "samples": 1081,
+        "avgMs": 0.05,
+        "p95Ms": 0.1
+      },
+      "batchUpdateCpu": {
+        "samples": 1081,
+        "avgMs": 0,
+        "p95Ms": 0
+      },
+      "switchingFrameUpdateCpu": {
+        "samples": 2,
+        "avgMs": 0,
+        "p95Ms": 0
+      },
+      "totalSwitches": 200,
+      "peakSwitchesPerFrame": 100,
+      "switchEvents": [
+        {
+          "seconds": 2.066600000000006,
+          "diameter": 24.024161414477415,
+          "switches": 100,
+          "high": 100,
+          "low": 900
+        },
+        {
+          "seconds": 4.538800000000003,
+          "diameter": 19.975814418023567,
+          "switches": 100,
+          "high": 0,
+          "low": 1000
+        }
+      ],
+      "lowCountRange": [
+        900,
+        1000
+      ],
+      "countsLastSampledFrame": {
+        "calls": 1,
+        "triangles": 80000
+      },
+      "protocol": "1s warmup, 6s trajectory; GPU query brackets renderer.render(), including instance uploads",
+      "raf": {
+        "samples": 1080,
+        "avgMs": 5.5555,
+        "p95Ms": 5.6
+      },
+      "gpu": {
+        "timer": "EXT_disjoint_timer_query_webgl2",
+        "issued": 1081,
+        "skipped": 0,
+        "pendingAtEnd": 0,
+        "disjoint": false,
+        "samples": 1081,
+        "avgMs": 0.03,
+        "p95Ms": 0.0349
+      }
+    },
+    {
+      "round": 1,
+      "timestamp": "2026-12-26T04:31:33.130Z",
+      "threeVersion": "187",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "viewportCss": "1249x1277",
+      "canvasCss": "640x400",
+      "drawingBuffer": "640x400",
+      "devicePixelRatio": 1,
+      "mode": "single",
+      "track": "hover",
+      "trajectory": {
+        "seconds": 6,
+        "testSpheres": 100,
+        "backgroundSpheres": 900,
+        "diameterRangePx": [
+          21,
+          23
+        ],
+        "thresholdsPx": [
+          22
+        ],
+        "initialLevel": "low"
+      },
+      "scene": {
+        "nearCount": 100,
+        "farCount": 900,
+        "nearDepth": 12,
+        "farDepth": 24,
+        "radius": 0.22,
+        "fov": 50,
+        "antialias": false
+      },
+      "renderCpu": {
+        "samples": 1081,
+        "avgMs": 0.0846,
+        "p95Ms": 0.2
+      },
+      "callbackCpu": {
+        "samples": 1081,
+        "avgMs": 0.1821,
+        "p95Ms": 0.3
+      },
+      "selectionCpu": {
+        "samples": 1081,
+        "avgMs": 0.0595,
+        "p95Ms": 0.1
+      },
+      "batchUpdateCpu": {
+        "samples": 1081,
+        "avgMs": 0.0003,
+        "p95Ms": 0
+      },
+      "switchingFrameUpdateCpu": {
+        "samples": 8,
+        "avgMs": 0.0375,
+        "p95Ms": 0.1
+      },
+      "totalSwitches": 800,
+      "peakSwitchesPerFrame": 100,
+      "switchEvents": [
+        {
+          "seconds": 0.3778000000000029,
+          "diameter": 22.011728343676584,
+          "switches": 100,
+          "high": 100,
+          "low": 900
+        },
+        {
+          "seconds": 1.1278000000000028,
+          "diameter": 21.98827165632342,
+          "switches": 100,
+          "high": 0,
+          "low": 1000
+        },
+        {
+          "seconds": 1.8777000000000044,
+          "diameter": 22.011309492449676,
+          "switches": 100,
+          "high": 100,
+          "low": 900
+        },
+        {
+          "seconds": 2.627800000000003,
+          "diameter": 21.988271656323416,
+          "switches": 100,
+          "high": 0,
+          "low": 1000
+        },
+        {
+          "seconds": 3.3777000000000044,
+          "diameter": 22.011309492449676,
+          "switches": 100,
+          "high": 100,
+          "low": 900
+        },
+        {
+          "seconds": 4.127700000000004,
+          "diameter": 21.988690507550324,
+          "switches": 100,
+          "high": 0,
+          "low": 1000
+        },
+        {
+          "seconds": 4.877700000000004,
+          "diameter": 22.011309492449673,
+          "switches": 100,
+          "high": 100,
+          "low": 900
+        },
+        {
+          "seconds": 5.627700000000004,
+          "diameter": 21.988690507550327,
+          "switches": 100,
+          "high": 0,
+          "low": 1000
+        }
+      ],
+      "lowCountRange": [
+        900,
+        1000
+      ],
+      "countsLastSampledFrame": {
+        "calls": 1,
+        "triangles": 80000
+      },
+      "protocol": "1s warmup, 6s trajectory; GPU query brackets renderer.render(), including instance uploads",
+      "raf": {
+        "samples": 1080,
+        "avgMs": 5.5555,
+        "p95Ms": 5.6
+      },
+      "gpu": {
+        "timer": "EXT_disjoint_timer_query_webgl2",
+        "issued": 1081,
+        "skipped": 0,
+        "pendingAtEnd": 0,
+        "disjoint": false,
+        "samples": 1081,
+        "avgMs": 0.0308,
+        "p95Ms": 0.0348
+      }
+    },
+    {
+      "round": 1,
+      "timestamp": "2026-12-26T04:31:40.180Z",
+      "threeVersion": "187",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "viewportCss": "1249x1277",
+      "canvasCss": "640x400",
+      "drawingBuffer": "640x400",
+      "devicePixelRatio": 1,
+      "mode": "hysteresis",
+      "track": "hover",
+      "trajectory": {
+        "seconds": 6,
+        "testSpheres": 100,
+        "backgroundSpheres": 900,
+        "diameterRangePx": [
+          21,
+          23
+        ],
+        "thresholdsPx": [
+          20,
+          24
+        ],
+        "initialLevel": "low"
+      },
+      "scene": {
+        "nearCount": 100,
+        "farCount": 900,
+        "nearDepth": 12,
+        "farDepth": 24,
+        "radius": 0.22,
+        "fov": 50,
+        "antialias": false
+      },
+      "renderCpu": {
+        "samples": 1081,
+        "avgMs": 0.0764,
+        "p95Ms": 0.2
+      },
+      "callbackCpu": {
+        "samples": 1081,
+        "avgMs": 0.1603,
+        "p95Ms": 0.3
+      },
+      "selectionCpu": {
+        "samples": 1081,
+        "avgMs": 0.0485,
+        "p95Ms": 0.1
+      },
+      "batchUpdateCpu": {
+        "samples": 1081,
+        "avgMs": 0,
+        "p95Ms": 0
+      },
+      "switchingFrameUpdateCpu": {
+        "samples": 0,
+        "avgMs": null,
+        "p95Ms": null
+      },
+      "totalSwitches": 0,
+      "peakSwitchesPerFrame": 0,
+      "switchEvents": [],
+      "lowCountRange": [
+        1000,
+        1000
+      ],
+      "countsLastSampledFrame": {
+        "calls": 1,
+        "triangles": 80000
+      },
+      "protocol": "1s warmup, 6s trajectory; GPU query brackets renderer.render(), including instance uploads",
+      "raf": {
+        "samples": 1080,
+        "avgMs": 5.5555,
+        "p95Ms": 5.6
+      },
+      "gpu": {
+        "timer": "EXT_disjoint_timer_query_webgl2",
+        "issued": 1081,
+        "skipped": 0,
+        "pendingAtEnd": 0,
+        "disjoint": false,
+        "samples": 1081,
+        "avgMs": 0.0268,
+        "p95Ms": 0.0278
+      }
+    },
+    {
+      "round": 2,
+      "timestamp": "2026-12-26T04:31:47.230Z",
+      "threeVersion": "187",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "viewportCss": "1249x1277",
+      "canvasCss": "640x400",
+      "drawingBuffer": "640x400",
+      "devicePixelRatio": 1,
+      "mode": "hysteresis",
+      "track": "hover",
+      "trajectory": {
+        "seconds": 6,
+        "testSpheres": 100,
+        "backgroundSpheres": 900,
+        "diameterRangePx": [
+          21,
+          23
+        ],
+        "thresholdsPx": [
+          20,
+          24
+        ],
+        "initialLevel": "low"
+      },
+      "scene": {
+        "nearCount": 100,
+        "farCount": 900,
+        "nearDepth": 12,
+        "farDepth": 24,
+        "radius": 0.22,
+        "fov": 50,
+        "antialias": false
+      },
+      "renderCpu": {
+        "samples": 1078,
+        "avgMs": 0.0708,
+        "p95Ms": 0.2
+      },
+      "callbackCpu": {
+        "samples": 1078,
+        "avgMs": 0.1516,
+        "p95Ms": 0.3
+      },
+      "selectionCpu": {
+        "samples": 1078,
+        "avgMs": 0.0482,
+        "p95Ms": 0.1
+      },
+      "batchUpdateCpu": {
+        "samples": 1078,
+        "avgMs": 0,
+        "p95Ms": 0
+      },
+      "switchingFrameUpdateCpu": {
+        "samples": 0,
+        "avgMs": null,
+        "p95Ms": null
+      },
+      "totalSwitches": 0,
+      "peakSwitchesPerFrame": 0,
+      "switchEvents": [],
+      "lowCountRange": [
+        1000,
+        1000
+      ],
+      "countsLastSampledFrame": {
+        "calls": 1,
+        "triangles": 80000
+      },
+      "protocol": "1s warmup, 6s trajectory; GPU query brackets renderer.render(), including instance uploads",
+      "raf": {
+        "samples": 1077,
+        "avgMs": 5.5657,
+        "p95Ms": 5.6
+      },
+      "gpu": {
+        "timer": "EXT_disjoint_timer_query_webgl2",
+        "issued": 1078,
+        "skipped": 0,
+        "pendingAtEnd": 0,
+        "disjoint": false,
+        "samples": 1078,
+        "avgMs": 0.0268,
+        "p95Ms": 0.0279
+      }
+    },
+    {
+      "round": 2,
+      "timestamp": "2026-12-26T04:31:54.285Z",
+      "threeVersion": "187",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "viewportCss": "1249x1277",
+      "canvasCss": "640x400",
+      "drawingBuffer": "640x400",
+      "devicePixelRatio": 1,
+      "mode": "single",
+      "track": "hover",
+      "trajectory": {
+        "seconds": 6,
+        "testSpheres": 100,
+        "backgroundSpheres": 900,
+        "diameterRangePx": [
+          21,
+          23
+        ],
+        "thresholdsPx": [
+          22
+        ],
+        "initialLevel": "low"
+      },
+      "scene": {
+        "nearCount": 100,
+        "farCount": 900,
+        "nearDepth": 12,
+        "farDepth": 24,
+        "radius": 0.22,
+        "fov": 50,
+        "antialias": false
+      },
+      "renderCpu": {
+        "samples": 1080,
+        "avgMs": 0.0656,
+        "p95Ms": 0.2
+      },
+      "callbackCpu": {
+        "samples": 1080,
+        "avgMs": 0.1415,
+        "p95Ms": 0.2
+      },
+      "selectionCpu": {
+        "samples": 1080,
+        "avgMs": 0.0493,
+        "p95Ms": 0.1
+      },
+      "batchUpdateCpu": {
+        "samples": 1080,
+        "avgMs": 0.0004,
+        "p95Ms": 0
+      },
+      "switchingFrameUpdateCpu": {
+        "samples": 8,
+        "avgMs": 0.05,
+        "p95Ms": 0.1
+      },
+      "totalSwitches": 800,
+      "peakSwitchesPerFrame": 100,
+      "switchEvents": [
+        {
+          "seconds": 0.3776999999999971,
+          "diameter": 22.011309492449644,
+          "switches": 100,
+          "high": 100,
+          "low": 900
+        },
+        {
+          "seconds": 1.127699999999997,
+          "diameter": 21.988690507550356,
+          "switches": 100,
+          "high": 0,
+          "low": 1000
+        },
+        {
+          "seconds": 1.8778000000000028,
+          "diameter": 22.01172834367658,
+          "switches": 100,
+          "high": 100,
+          "low": 900
+        },
+        {
+          "seconds": 2.627800000000003,
+          "diameter": 21.988271656323416,
+          "switches": 100,
+          "high": 0,
+          "low": 1000
+        },
+        {
+          "seconds": 3.377800000000003,
+          "diameter": 22.01172834367658,
+          "switches": 100,
+          "high": 100,
+          "low": 900
+        },
+        {
+          "seconds": 4.127699999999997,
+          "diameter": 21.988690507550356,
+          "switches": 100,
+          "high": 0,
+          "low": 1000
+        },
+        {
+          "seconds": 4.877699999999997,
+          "diameter": 22.011309492449644,
+          "switches": 100,
+          "high": 100,
+          "low": 900
+        },
+        {
+          "seconds": 5.627699999999997,
+          "diameter": 21.988690507550356,
+          "switches": 100,
+          "high": 0,
+          "low": 1000
+        }
+      ],
+      "lowCountRange": [
+        900,
+        1000
+      ],
+      "countsLastSampledFrame": {
+        "calls": 1,
+        "triangles": 80000
+      },
+      "protocol": "1s warmup, 6s trajectory; GPU query brackets renderer.render(), including instance uploads",
+      "raf": {
+        "samples": 1079,
+        "avgMs": 5.5555,
+        "p95Ms": 5.6
+      },
+      "gpu": {
+        "timer": "EXT_disjoint_timer_query_webgl2",
+        "issued": 1080,
+        "skipped": 0,
+        "pendingAtEnd": 0,
+        "disjoint": false,
+        "samples": 1080,
+        "avgMs": 0.0307,
+        "p95Ms": 0.035
+      }
+    },
+    {
+      "round": 3,
+      "timestamp": "2026-12-26T04:32:01.335Z",
+      "threeVersion": "187",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "viewportCss": "1249x1277",
+      "canvasCss": "640x400",
+      "drawingBuffer": "640x400",
+      "devicePixelRatio": 1,
+      "mode": "single",
+      "track": "hover",
+      "trajectory": {
+        "seconds": 6,
+        "testSpheres": 100,
+        "backgroundSpheres": 900,
+        "diameterRangePx": [
+          21,
+          23
+        ],
+        "thresholdsPx": [
+          22
+        ],
+        "initialLevel": "low"
+      },
+      "scene": {
+        "nearCount": 100,
+        "farCount": 900,
+        "nearDepth": 12,
+        "farDepth": 24,
+        "radius": 0.22,
+        "fov": 50,
+        "antialias": false
+      },
+      "renderCpu": {
+        "samples": 1080,
+        "avgMs": 0.0691,
+        "p95Ms": 0.2
+      },
+      "callbackCpu": {
+        "samples": 1080,
+        "avgMs": 0.1439,
+        "p95Ms": 0.2
+      },
+      "selectionCpu": {
+        "samples": 1080,
+        "avgMs": 0.0494,
+        "p95Ms": 0.1
+      },
+      "batchUpdateCpu": {
+        "samples": 1080,
+        "avgMs": 0.0002,
+        "p95Ms": 0
+      },
+      "switchingFrameUpdateCpu": {
+        "samples": 8,
+        "avgMs": 0.025,
+        "p95Ms": 0.1
+      },
+      "totalSwitches": 800,
+      "peakSwitchesPerFrame": 100,
+      "switchEvents": [
+        {
+          "seconds": 0.3775999999999913,
+          "diameter": 22.010890639238347,
+          "switches": 100,
+          "high": 100,
+          "low": 900
+        },
+        {
+          "seconds": 1.1275999999999913,
+          "diameter": 21.989109360761653,
+          "switches": 100,
+          "high": 0,
+          "low": 1000
+        },
+        {
+          "seconds": 1.877699999999997,
+          "diameter": 22.011309492449644,
+          "switches": 100,
+          "high": 100,
+          "low": 900
+        },
+        {
+          "seconds": 2.6275999999999913,
+          "diameter": 21.98910936076165,
+          "switches": 100,
+          "high": 0,
+          "low": 1000
+        },
+        {
+          "seconds": 3.3775999999999913,
+          "diameter": 22.010890639238347,
+          "switches": 100,
+          "high": 100,
+          "low": 900
+        },
+        {
+          "seconds": 4.1275,
+          "diameter": 21.989528215883755,
+          "switches": 100,
+          "high": 0,
+          "low": 1000
+        },
+        {
+          "seconds": 4.877599999999991,
+          "diameter": 22.010890639238347,
+          "switches": 100,
+          "high": 100,
+          "low": 900
+        },
+        {
+          "seconds": 5.6275,
+          "diameter": 21.989528215883755,
+          "switches": 100,
+          "high": 0,
+          "low": 1000
+        }
+      ],
+      "lowCountRange": [
+        900,
+        1000
+      ],
+      "countsLastSampledFrame": {
+        "calls": 1,
+        "triangles": 80000
+      },
+      "protocol": "1s warmup, 6s trajectory; GPU query brackets renderer.render(), including instance uploads",
+      "raf": {
+        "samples": 1079,
+        "avgMs": 5.5555,
+        "p95Ms": 5.6
+      },
+      "gpu": {
+        "timer": "EXT_disjoint_timer_query_webgl2",
+        "issued": 1080,
+        "skipped": 0,
+        "pendingAtEnd": 0,
+        "disjoint": false,
+        "samples": 1080,
+        "avgMs": 0.0308,
+        "p95Ms": 0.0349
+      }
+    },
+    {
+      "round": 3,
+      "timestamp": "2026-12-26T04:32:08.390Z",
+      "threeVersion": "187",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "viewportCss": "1249x1277",
+      "canvasCss": "640x400",
+      "drawingBuffer": "640x400",
+      "devicePixelRatio": 1,
+      "mode": "hysteresis",
+      "track": "hover",
+      "trajectory": {
+        "seconds": 6,
+        "testSpheres": 100,
+        "backgroundSpheres": 900,
+        "diameterRangePx": [
+          21,
+          23
+        ],
+        "thresholdsPx": [
+          20,
+          24
+        ],
+        "initialLevel": "low"
+      },
+      "scene": {
+        "nearCount": 100,
+        "farCount": 900,
+        "nearDepth": 12,
+        "farDepth": 24,
+        "radius": 0.22,
+        "fov": 50,
+        "antialias": false
+      },
+      "renderCpu": {
+        "samples": 1080,
+        "avgMs": 0.0585,
+        "p95Ms": 0.1
+      },
+      "callbackCpu": {
+        "samples": 1080,
+        "avgMs": 0.1271,
+        "p95Ms": 0.2
+      },
+      "selectionCpu": {
+        "samples": 1080,
+        "avgMs": 0.0379,
+        "p95Ms": 0.1
+      },
+      "batchUpdateCpu": {
+        "samples": 1080,
+        "avgMs": 0,
+        "p95Ms": 0
+      },
+      "switchingFrameUpdateCpu": {
+        "samples": 0,
+        "avgMs": null,
+        "p95Ms": null
+      },
+      "totalSwitches": 0,
+      "peakSwitchesPerFrame": 0,
+      "switchEvents": [],
+      "lowCountRange": [
+        1000,
+        1000
+      ],
+      "countsLastSampledFrame": {
+        "calls": 1,
+        "triangles": 80000
+      },
+      "protocol": "1s warmup, 6s trajectory; GPU query brackets renderer.render(), including instance uploads",
+      "raf": {
+        "samples": 1079,
+        "avgMs": 5.5553,
+        "p95Ms": 5.6
+      },
+      "gpu": {
+        "timer": "EXT_disjoint_timer_query_webgl2",
+        "issued": 1080,
+        "skipped": 0,
+        "pendingAtEnd": 0,
+        "disjoint": false,
+        "samples": 1080,
+        "avgMs": 0.0268,
+        "p95Ms": 0.0279
+      }
+    }
+  ],
+  "cpu": "AMD Ryzen 5 3600",
+  "os": "Windows 11",
+  "automation": "Playwright CLI 0.1.27, headed Chrome"
+}

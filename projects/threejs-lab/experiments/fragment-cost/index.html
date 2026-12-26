@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Week 11 | Fragment cost</title>
+  <style>
+    :root { color-scheme: light; --paper: #f4f0e2; --ink: #212d26; --line: #8c9581; --accent: #d6edab; }
+    body { margin: 0; color: var(--ink); background: linear-gradient(135deg, var(--paper), #e3e8d9); min-height: 100vh; font: 1rem/1.5 Georgia, serif; }
+    main { max-width: 60rem; margin: auto; padding: clamp(1rem, 4vw, 3rem); }
+    h1 { margin: 0; font-size: clamp(2.5rem, 7vw, 4.5rem); line-height: 1; }
+    .label, legend, figcaption, pre { font: .875rem/1.5 Consolas, monospace; }
+    .layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1.5rem; align-items: start; }
+    figure { margin: 0; border: 1px solid var(--line); }
+    canvas { display: block; width: 100%; aspect-ratio: 8 / 5; }
+    figcaption, pre { padding: .65rem; }
+    fieldset { display: grid; gap: .65rem; min-width: 0; border: 1px solid var(--line); }
+    label { display: grid; gap: .2rem; }
+    select, button { font: inherit; padding: .3rem; color: inherit; }
+    button { background: var(--accent); border: 1px solid var(--ink); cursor: pointer; }
+    button:disabled { cursor: default; }
+    pre { background: var(--paper); border: 1px solid var(--line); white-space: pre-wrap; overflow-wrap: anywhere; }
+    @media (max-width: 42rem) { .layout { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="label">Week 11 / GPU laboratory</p>
+    <h1>Same pixels, different cost.</h1>
+    <p>Compare buffer sizes with one triangle, or keep the same shader and size while testing depth writes and blending with eight overlapping triangles.</p>
+    <div class="layout">
+      <figure>
+        <canvas id="scene" width="640" height="400" aria-label="Fullscreen fragment shader output"></canvas>
+        <figcaption id="scene-info">1 draw / 1 triangle / no multisampling</figcaption>
+      </figure>
+      <fieldset id="controls" disabled>
+        <legend>Test condition</legend>
+        <label>Coverage
+          <select id="coverage">
+            <option value="single">Single triangle</option>
+            <option value="depth">A / 8 layers, depth writes</option>
+            <option value="overwrite">B / 8 layers, no depth writes</option>
+            <option value="blend">C / 8 layers, alpha blending</option>
+          </select>
+        </label>
+        <label>Fragment shader
+          <select id="shader">
+            <option value="light">Light / constant color</option>
+            <option value="heavy">Heavy / 32 dependent iterations</option>
+          </select>
+        </label>
+        <label>Drawing buffer
+          <select id="resolution">
+            <option value="640">640 &times; 400</option>
+            <option value="320">320 &times; 200</option>
+          </select>
+        </label>
+        <button id="measure" type="button">Measure (1s warmup + 3s sample)</button>
+      </fieldset>
+    </div>
+    <p id="status" role="status">Starting WebGL 2...</p>
+    <pre id="record" aria-label="Measurement record">The current run will appear here as JSON.</pre>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

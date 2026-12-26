@@ -27,13 +27,14 @@ function start() {
   scene.children[0].position.set(3, 4, 5);
   scene.add(new THREE.AmbientLight(0xffffff, 0.7));
 
-  // 所有立方体共享同一份几何体与材质：唯一的压力变量是 Mesh 数量
+  // 两种绘制方式共享同一份几何体和材质。
   const geometry = new THREE.BoxGeometry(1, 1, 1);
   const material = new THREE.MeshLambertMaterial({ color: 0xff9d45 });
   const wall = new THREE.Group();
   scene.add(wall);
 
   const cubeCountInput = byId("cube-count");
+  const drawModeInput = byId("draw-mode");
   const animateInput = byId("animate");
 
   // 固定的位置池：57×36 网格复制成三层，向 -Z 分别偏移 0、2、4。
@@ -79,23 +80,108 @@ function start() {
   const ENABLE_ORDER = LAYER_Z_OFFSETS.flatMap((_, layer) =>
     shuffledOrder(layer * LAYER_SIZE, LAYER_SIZE)
   );
+  const SPINS = ENABLE_ORDER.map((_, i) => 0.4 + ((i * 13) % 10) / 10);
+  const PHASES = ENABLE_ORDER.map((_, i) => (i * 7) % (Math.PI * 2));
 
-  // 重建立方体墙；共享几何体与材质，网格对象本身不持有 GPU 资源
-  function rebuild(count) {
-    wall.clear();
-    for (let i = 0; i < count; i++) {
-      const [x, y, z] = POSITIONS[ENABLE_ORDER[i]];
-      const mesh = new THREE.Mesh(geometry, material);
-      mesh.position.set(x, y, z);
-      mesh.userData.spin = 0.4 + ((i * 13) % 10) / 10; // 每个立方体固定的旋转速度
-      mesh.userData.phase = (i * 7) % (Math.PI * 2);
-      wall.add(mesh);
-    }
-    byId("cube-count-value").textContent = String(count);
+  const instanceTransform = new THREE.Matrix4();
+  let batch = null;
+  let mergedGeometry = null;
+  let buildCpuMs = 0;
+  let cubeCount = 0;
+  let poseTime = null;
+
+  function rotationAt(i) {
+    return poseTime === null ? 0 : poseTime * SPINS[i] + PHASES[i];
   }
 
-  cubeCountInput.addEventListener("input", () => rebuild(cubeCountInput.valueAsNumber));
-  rebuild(cubeCountInput.valueAsNumber);
+  function updateInstances() {
+    for (let i = 0; i < cubeCount; i++) {
+      const [x, y, z] = POSITIONS[ENABLE_ORDER[i]];
+      instanceTransform.makeRotationY(rotationAt(i)).setPosition(x, y, z);
+      batch.setMatrixAt(i, instanceTransform);
+    }
+    // 写完所有实例再统一标记上传；不重传立方体的顶点、法线和索引。
+    batch.instanceMatrix.needsUpdate = true;
+  }
+
+  function mergeCubes() {
+    const sourcePosition = geometry.getAttribute("position");
+    const sourceNormal = geometry.getAttribute("normal");
+    const sourceUv = geometry.getAttribute("uv");
+    const sourceIndex = geometry.index;
+    const vertexCount = cubeCount * sourcePosition.count;
+    const positions = new Float32Array(vertexCount * 3);
+    const normals = new Float32Array(vertexCount * 3);
+    const uvs = new Float32Array(vertexCount * 2);
+    const IndexArray = vertexCount > 65535 ? Uint32Array : Uint16Array;
+    const indices = new IndexArray(cubeCount * sourceIndex.count);
+    const vector = new THREE.Vector3();
+
+    for (let i = 0; i < cubeCount; i++) {
+      const [x, y, z] = POSITIONS[ENABLE_ORDER[i]];
+      instanceTransform.makeRotationY(rotationAt(i));
+      const baseVertex = i * sourcePosition.count;
+      for (let j = 0; j < sourcePosition.count; j++) {
+        const offset = (baseVertex + j) * 3;
+        vector.fromBufferAttribute(sourcePosition, j).applyMatrix4(instanceTransform);
+        positions[offset] = vector.x + x;
+        positions[offset + 1] = vector.y + y;
+        positions[offset + 2] = vector.z + z;
+        vector.fromBufferAttribute(sourceNormal, j).applyMatrix4(instanceTransform);
+        vector.toArray(normals, offset);
+      }
+      uvs.set(sourceUv.array, baseVertex * 2);
+      for (let j = 0; j < sourceIndex.count; j++) {
+        indices[i * sourceIndex.count + j] = baseVertex + sourceIndex.getX(j);
+      }
+    }
+
+    const merged = new THREE.BufferGeometry();
+    merged.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    merged.setAttribute("normal", new THREE.BufferAttribute(normals, 3));
+    merged.setAttribute("uv", new THREE.BufferAttribute(uvs, 2));
+    merged.setIndex(new THREE.BufferAttribute(indices, 1));
+    merged.computeBoundingSphere();
+    return merged;
+  }
+
+  function rebuild() {
+    const isMerged = drawModeInput.value === "merged";
+    animateInput.disabled = isMerged;
+    if (isMerged) animateInput.checked = false;
+    wall.clear();
+    if (batch) batch.dispose();
+    if (mergedGeometry) mergedGeometry.dispose();
+    batch = null;
+    mergedGeometry = null;
+    cubeCount = cubeCountInput.valueAsNumber;
+    const buildStart = performance.now();
+    if (isMerged) {
+      mergedGeometry = mergeCubes();
+      wall.add(new THREE.Mesh(mergedGeometry, material));
+    } else if (drawModeInput.value === "instanced") {
+      batch = new THREE.InstancedMesh(geometry, material, cubeCount);
+      batch.instanceMatrix.setUsage(animateInput.checked ? THREE.DynamicDrawUsage : THREE.StaticDrawUsage);
+      updateInstances();
+      // 立方体绕自身中心转动，包围球不变；只在重建批次时重新计算。
+      batch.computeBoundingSphere();
+      wall.add(batch);
+    } else {
+      for (let i = 0; i < cubeCount; i++) {
+        const [x, y, z] = POSITIONS[ENABLE_ORDER[i]];
+        const mesh = new THREE.Mesh(geometry, material);
+        mesh.position.set(x, y, z);
+        mesh.rotation.y = rotationAt(i);
+        wall.add(mesh);
+      }
+    }
+    buildCpuMs = performance.now() - buildStart;
+    byId("cube-count-value").textContent = String(cubeCount);
+  }
+
+  cubeCountInput.addEventListener("input", rebuild);
+  drawModeInput.addEventListener("change", rebuild);
+  rebuild();
 
   // ---- GPU 计时：EXT_disjoint_timer_query_webgl2 异步查询 ----
   // 查询结果只能轮询等待、无法同步读取：CPU 提交命令时 GPU 尚未执行完，
@@ -183,14 +269,29 @@ function start() {
       drawingBuffer: `${renderer.domElement.width}x${renderer.domElement.height}`,
       devicePixelRatio: window.devicePixelRatio,
       scene: {
-        cubes: wall.children.length,
+        cubes: cubeCount,
+        drawMode: drawModeInput.value,
         animateRotations: animateInput.checked,
+        frozenPoseSeconds: animateInput.checked ? null : poseTime,
         sharedGeometryAndMaterial: true,
         lights: "1 directional + 1 ambient, no shadows",
       },
+      buffers: (() => {
+        const drawnGeometry = mergedGeometry ?? geometry;
+        const index = drawnGeometry.index;
+        return {
+          vertices: drawnGeometry.getAttribute("position").count,
+          indices: index.count,
+          indexType: index.array.constructor.name,
+          geometryBytes: Object.values(drawnGeometry.attributes)
+            .reduce((bytes, attribute) => bytes + attribute.array.byteLength, index.array.byteLength),
+          instanceMatrixBytes: batch?.instanceMatrix.array.byteLength ?? 0,
+        };
+      })(),
       protocol: "1s warmup, 3s sampling, rAF timestamps; GPU time via async timer query, disjoint frames dropped",
       result: {
         framesSampled: sampled.length,
+        buildCpuMs: +buildCpuMs.toFixed(2),
         avgFps: +(1000 / avg(frameTimes)).toFixed(1),
         avgFrameMs: +avg(frameTimes).toFixed(2),
         p95FrameMs: +pct(frameTimes, 0.95).toFixed(2),
@@ -218,9 +319,13 @@ function start() {
     lastFrameTime = callbackStart;
 
     if (animateInput.checked) {
-      const time = timeMs * 0.001;
-      for (const mesh of wall.children) {
-        mesh.rotation.y = time * mesh.userData.spin + mesh.userData.phase;
+      poseTime = timeMs * 0.001;
+      if (batch) {
+        updateInstances();
+      } else {
+        for (let i = 0; i < cubeCount; i++) {
+          wall.children[i].rotation.y = rotationAt(i);
+        }
       }
     }
 
@@ -261,7 +366,7 @@ function start() {
   }
 
   controls.disabled = false;
-  byId("status").textContent = "Stress scene running. All positions sit inside the frustum at every count — draw calls should track the slider exactly.";
+  byId("status").textContent = "Ready. Change one setting per run and keep this tab visible while measuring.";
   requestAnimationFrame(animate);
 }
 
