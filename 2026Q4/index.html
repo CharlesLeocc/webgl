@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>2026 Q4 · WebGL 学习成果</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f2e7;
+      --ink: #192e2b;
+      --muted: #4d625b;
+      --rule: #99a89c;
+      --accent: #9c381d;
+      --dark: #173d39;
+      --mint: #cce5b4;
+      --mono: Consolas, "Microsoft YaHei", monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: radial-gradient(ellipse at top right, #e3ead7, transparent 55%), var(--paper);
+      font: 1rem/1.65 Georgia, "Noto Serif SC", "Songti SC", SimSun, serif;
+    }
+    main { max-width: 72rem; margin: auto; padding: clamp(1.1rem, 5vw, 4.5rem); }
+    a { color: inherit; text-underline-offset: .23em; }
+    a:hover { color: var(--accent); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .masthead, .evidence, footer { display: flex; flex-wrap: wrap; gap: .45rem 1.25rem; }
+    .masthead { justify-content: space-between; border-top: 3px solid var(--ink); padding-top: .65rem; }
+    .stamp, .version, .track, .evidence, footer { font: .85rem/1.6 var(--mono); }
+    .stamp, .track { letter-spacing: .11em; color: var(--accent); }
+    .version, footer { color: var(--muted); }
+    h1, h2, p, figure { margin: 0; }
+    h1 { margin-top: clamp(1.35rem, 4vw, 3rem); font-size: clamp(2.5rem, 7vw, 5.5rem); line-height: 1.06; }
+    .lede { margin: .9rem 0 clamp(1.5rem, 4vw, 2.7rem); color: var(--muted); }
+    .tracks { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); }
+    article { border-top: 1px solid var(--rule); padding-top: .7rem; }
+    h2 { margin: .25rem 0 .65rem; font-size: clamp(1.45rem, 3vw, 2.2rem); line-height: 1.2; }
+    .open { display: inline-block; padding: .38rem .85rem; border: 1px solid var(--dark); background: var(--dark); color: var(--paper); text-decoration: none; font-weight: bold; }
+    .open:hover { color: var(--dark); background: var(--mint); }
+    .plate {
+      display: grid;
+      place-items: center;
+      height: clamp(8.5rem, 20vw, 11rem);
+      margin: 1rem 0;
+      color: var(--mint);
+      background: repeating-linear-gradient(90deg, transparent 0 23px, #ffffff15 23px 24px), var(--dark);
+      border: 1px solid var(--dark);
+    }
+    .plate svg { width: min(100%, 22rem); height: 100%; }
+    .measure { text-align: center; font: 700 clamp(2.3rem, 6vw, 4rem)/1 Georgia, serif; }
+    .measure span { display: block; margin-top: .55rem; font: .8rem/1.4 var(--mono); }
+    .verify { margin: .8rem 0 .65rem; }
+    .steps { padding-left: 1.5rem; margin: .4rem 0 0; }
+    .steps li + li { margin-top: .6rem; }
+    .result { color: var(--muted); }
+    .evidence { margin-top: .9rem; }
+    footer { border-top: 1px solid var(--rule); margin-top: clamp(1.5rem, 4vw, 3rem); padding-top: .8rem; }
+    @media (max-width: 42rem) {
+      .tracks { grid-template-columns: minmax(0, 1fr); }
+    }
+    .plate img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="masthead">
+        <span class="stamp">2026 Q4 / 图形实验档案</span>
+        <span class="version">实验基线 <code>cbb6702</code> · Three.js r187</span>
+      </div>
+      <h1>WebGL 学习成果</h1>
+      <p class="lede">用同一个三维木箱验证矩阵怎样改变位置，片元着色器怎样改变颜色。</p>
+    </header>
+
+    <section class="tracks" aria-label="主展示与性能证据">
+      <article aria-labelledby="matrix-title">
+        <p class="track">主展示 · 矩阵与着色器</p>
+        <h2 id="matrix-title">三维木箱的变换与着色</h2>
+        <a class="open" href="../projects/threejs-lab/experiments/matrix-order/index.html">打开三维变换 Demo &rarr;</a>
+        <figure class="plate">
+          <img src="./matrix-order.png" alt="位于原点的编号木箱及标有 X、Y、Z 的三维坐标轴">
+        </figure>
+        <p class="verify"><strong>怎么验证</strong></p>
+        <ol class="steps">
+          <li><strong>固定参数，只换变换顺序。</strong> 从默认状态开始，把 X 平移设为 1、Y 旋转设为 90°，保持缩放为 1。切换「缩放 → 旋转 → 平移」与「缩放 → 平移 → 旋转」，观察编号面的朝向并核对木箱中心从 <code>(1, 0, 0)</code> 变到 <code>(0, 0, −1)</code>。这两种顺序下，面朝向相同。</li>
+          <li><strong>固定木箱姿态，只改着色器参数。</strong> 先把「纹理亮度」从 1× 调到 0.5×，观察木纹变暗。把亮度调回 1×，打开再关闭「动态纹理」，观察条纹在静止的木箱表面流动。两项操作中，木箱中心和朝向始终保持原样。</li>
+        </ol>
+        <p class="evidence">
+          <a href="../projects/threejs-lab/experiments/matrix-order/main.js">三维对照源码</a>
+          <a href="../projects/webgl-lab/experiments/matrix-order/main.js">原生 WebGL 矩阵与着色器</a>
+          <a href="../docs/quarterly/2026Q4/progress.md">实验与验收记录</a>
+        </p>
+      </article>
+
+      <article aria-labelledby="instancing-title">
+        <p class="track">性能实测 · Three.js 实例化</p>
+        <h2 id="instancing-title">同一批立方体，更少的绘制提交</h2>
+        <figure class="plate">
+          <div class="measure">4200 &rarr; 1<span>draw calls / frame · 50,400 个三角形不变</span></div>
+        </figure>
+        <p class="result">可见 Chrome 的三轮配对实测中，CPU 回调平均节省 8.81 ms，rAF 平均间隔从 9.84 ms 降至 5.56 ms。数字仅代表该设备与实验场景。</p>
+        <p class="evidence">
+          <a href="../projects/threejs-lab/experiments/perf-baseline/main.js">批处理与采样源码</a>
+          <a href="../docs/quarterly/2026Q4/benchmarks/instancing-4200.md">实测报告</a>
+          <a href="../docs/quarterly/2026Q4/benchmarks/instancing-4200.json">六次原始记录</a>
+          <a href="../projects/threejs-lab/experiments/perf-baseline/index.html">可复测实验</a>
+        </p>
+      </article>
+    </section>
+
+    <footer>
+      <span>2026 Q4 · 本地预览</span>
+      <a href="../docs/quarterly/2026Q4/plan.md">季度计划</a>
+      <a href="../docs/quarterly/2026Q4/progress.md">学习进度</a>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>三维变换顺序 · 2026 Q4</title>
+  <style>
+    :root { color-scheme: dark; font: 15px/1.5 "Microsoft YaHei", system-ui, sans-serif; background: #10151a; color: #e8edf0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 96rem; margin: auto; padding: clamp(1rem, 3vw, 2.8rem); }
+    h1 { margin: .4rem 0; font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.15; }
+    p { margin: .55rem 0; color: #aebdc6; }
+    h1 { margin-bottom: 1rem; }
+    .lab { display: grid; grid-template-columns: minmax(0, 1fr) 16.5rem; gap: 1rem; align-items: start; }
+    article, form { background: #192127; border: 1px solid #35434e; border-radius: .55rem; overflow: hidden; }
+    .stage { height: clamp(24rem, 72svh, 55rem); background: #000; }
+    canvas { width: 100%; height: 100%; display: block; }
+    code, output { font-family: Consolas, monospace; }
+    .readout { padding: .65rem .8rem; display: flex; flex-wrap: wrap; gap: .35rem 1rem; color: #afbec7; }
+    .readout code { color: #ffd18a; }
+    .order { display: grid; gap: .35rem; }
+    form { padding: .85rem; }
+    fieldset { min-width: 0; border: 0; padding: 0; margin: 0 0 .85rem; }
+    legend { width: 100%; border-bottom: 1px solid #43515c; padding: 0 0 .3rem; margin-bottom: .35rem; font-weight: bold; }
+    .axis { display: grid; grid-template-columns: 1rem minmax(0, 1fr) 4.4rem; gap: .35rem; align-items: center; margin: .23rem 0; }
+    input, button, select { font: inherit; color: inherit; min-width: 0; }
+    input[type=number], select, button { background: #26333c; border: 1px solid #546570; border-radius: .28rem; padding: .25rem .4rem; }
+    input[type=range] { width: 100%; margin: 0; accent-color: #a5dcd5; }
+    button { cursor: pointer; }
+    .steps { display: flex; flex-wrap: wrap; gap: .25rem; margin: .35rem 0 .75rem; }
+    .steps button[aria-pressed=true] { background: #a5dcd5; color: #112623; }
+    .hint { font-size: .86rem; }
+    .note { color: #ffbfab; }
+    @media (max-width: 48rem) {
+      .lab { grid-template-columns: minmax(0, 1fr); }
+      .stage { height: clamp(16rem, 44svh, 28rem); }
+    }
+  </style>
+  <script type="importmap">
+    {"imports":{"three":"../../vendor/three-0.187.0/three.module.js","three/addons/":"../../vendor/three-0.187.0/addons/"}}
+  </script>
+</head>
+<body>
+  <main>
+    <h1>三维变换顺序</h1>
+    <div class="lab">
+      <article aria-label="三维变换场景">
+        <div class="stage" id="view"></div>
+        <div class="readout"><span>当前矩阵 <code id="matrix"></code></span><span>木箱中心 <output id="center"></output></span></div>
+      </article>
+      <form id="params" aria-label="变换参数">
+        <fieldset>
+          <legend><label for="order">变换顺序</label></legend>
+          <div class="order"><select id="order"></select><output id="order-matrix" for="order"></output></div>
+        </fieldset>
+        <fieldset id="translate"><legend>平移 T</legend></fieldset>
+        <fieldset id="rotate"><legend>旋转 R（°）</legend><p class="hint">依次绕固定 X、Y、Z 轴</p></fieldset>
+        <fieldset id="scale"><legend>缩放 S</legend></fieldset>
+        <fieldset>
+          <legend>着色器</legend>
+          <div class="order">
+            <label for="light-mode">光源</label>
+            <select id="light-mode">
+              <option value="directional">方向光</option>
+              <option value="spot">点光源</option>
+            </select>
+          </div>
+          <div id="spot-controls" hidden>
+            <label for="beam-angle">光束半角 <output id="beam-angle-value" for="beam-angle">16°</output></label>
+            <input id="beam-angle" type="range" min="8" max="30" value="16">
+            <label><input id="show-beam" type="checkbox" checked> 显示光束</label>
+          </div>
+          <label for="brightness">纹理亮度 <output id="brightness-value" for="brightness">1.00×</output></label>
+          <input id="brightness" type="range" min="0" max="2" step="0.05" value="1">
+          <label><input id="animate-texture" type="checkbox"> 动态纹理（流动条纹）</label>
+        </fieldset>
+        <div>
+          <strong>查看执行过程</strong>
+          <div class="steps" aria-label="显示步数">
+            <button type="button" data-step="0">原始</button>
+            <button type="button" data-step="1">第 1 步</button>
+            <button type="button" data-step="2">第 2 步</button>
+            <button type="button" data-step="3" aria-pressed="true">最终</button>
+          </div>
+          <label><input id="guides" type="checkbox"> 显示初始轮廓和中心路径</label>
+          <button id="reset" type="button">恢复默认</button>
+        </div>
+      </form>
+    </div>
+    <p class="note" id="status" role="status"></p>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

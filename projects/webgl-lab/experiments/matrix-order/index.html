@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Week 3 | Matrix order</title>
+  <link rel="icon" href="data:,">
+  <title>三维空间变换 · WebGL</title>
   <style>
     :root {
       color-scheme: dark;
@@ -24,7 +25,11 @@
     .kicker { color: var(--accent); letter-spacing: .12em; text-transform: uppercase; }
     fieldset, figure { border: 1px solid var(--stroke); margin: 1rem 0; padding: 0; min-width: 0; }
     fieldset { display: flex; flex-wrap: wrap; align-items: start; gap: .75rem 1rem; padding: .75rem; }
-    label { display: grid; gap: .25rem; }
+    #inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); }
+    .group { display: grid; align-content: start; gap: .35rem; }
+    label { display: grid; grid-template-columns: 1fr auto; gap: .15rem .4rem; }
+    label input { grid-column: 1 / -1; width: 100%; margin: 0; }
+    button { font: inherit; color: var(--text); background: #20343a; border: 1px solid var(--stroke); cursor: pointer; }
     input { max-width: 100%; accent-color: var(--accent); }
     select { color: var(--text); background: #20343a; border: 1px solid var(--stroke); font: inherit; }
     canvas { display: block; width: 100%; aspect-ratio: 2.85; background: #111d22; }
@@ -40,34 +45,65 @@
 <body>
   <main>
     <header>
-      <div class="kicker">Week 03 / Transform laboratory</div>
-      <h1>Same cube. Different order.</h1>
-      <p>Predict both centers first. Then change the angle, translation, or scale and compare the two views.</p>
+      <div class="kicker">原生 WebGL · 三维矩阵实验</div>
+      <h1>三维空间里的变换顺序</h1>
+      <p>先预测：沿 X 平移 1，再绕 Y 转 90°，立方体会偏向哪个轴？比较两侧中心，再转动相机确认深度变化。</p>
     </header>
-    <fieldset id="controls" disabled>
-      <legend>Shared inputs</legend>
-      <label>Translate along +X: <output id="distance-value" for="distance">1.0</output>
-        <input id="distance" type="range" min="0" max="1.5" step="0.1" value="1">
-      </label>
-      <label>Rotation: <output id="angle-value" for="angle">90&deg;</output>
-        <input id="angle" type="range" min="-180" max="180" step="5" value="90">
-      </label>
-      <label>Scale local X: <output id="stretch-value" for="stretch">1.0</output>
-        <input id="stretch" type="range" min="0.5" max="1.8" step="0.1" value="1">
-      </label>
-      <label>Rotation axis
-        <select id="axis"><option>Z</option><option>Y</option><option>X</option></select>
-      </label>
-    </fieldset>
+    <form id="controls">
+      <fieldset id="inputs" disabled>
+        <legend>两侧共用的输入</legend>
+        <div class="group" role="group" aria-label="平移">
+          <strong>平移</strong>
+          <label>X <output id="translate-x-value" for="translate-x">1</output>
+            <input id="translate-x" type="range" min="-1.5" max="1.5" step="0.1" value="1">
+          </label>
+          <label>Y <output id="translate-y-value" for="translate-y">0</output>
+            <input id="translate-y" type="range" min="-1.5" max="1.5" step="0.1" value="0">
+          </label>
+          <label>Z <output id="translate-z-value" for="translate-z">0</output>
+            <input id="translate-z" type="range" min="-1.5" max="1.5" step="0.1" value="0">
+          </label>
+        </div>
+        <div class="group" role="group" aria-label="旋转">
+          <strong>旋转</strong>
+          <label>旋转轴 <select id="axis"><option>X</option><option selected>Y</option><option>Z</option></select></label>
+          <label>角度 <output id="angle-value" for="angle">90°</output>
+            <input id="angle" type="range" min="-180" max="180" step="5" value="90">
+          </label>
+        </div>
+        <div class="group" role="group" aria-label="局部缩放">
+          <strong>局部缩放</strong>
+          <label>X <output id="scale-x-value" for="scale-x">1</output>
+            <input id="scale-x" type="range" min="0.5" max="1.8" step="0.1" value="1">
+          </label>
+          <label>Y <output id="scale-y-value" for="scale-y">1</output>
+            <input id="scale-y" type="range" min="0.5" max="1.8" step="0.1" value="1">
+          </label>
+          <label>Z <output id="scale-z-value" for="scale-z">1</output>
+            <input id="scale-z" type="range" min="0.5" max="1.8" step="0.1" value="1">
+          </label>
+        </div>
+        <div class="group" role="group" aria-label="相机">
+          <strong>相机</strong>
+          <label>方位 <output id="yaw-value" for="yaw">38°</output>
+            <input id="yaw" type="range" min="-180" max="180" value="38">
+          </label>
+          <label>俯角 <output id="pitch-value" for="pitch">24°</output>
+            <input id="pitch" type="range" min="-15" max="65" value="24">
+          </label>
+          <button type="reset">重置</button>
+        </div>
+      </fieldset>
+    </form>
     <figure>
-      <canvas id="scene" width="960" height="336" aria-label="Two identical cubes given different model transform orders"></canvas>
+      <canvas id="scene" width="960" height="336" aria-label="同一透视相机下的两个立方体变换顺序"></canvas>
       <figcaption class="readouts">
-        <div><strong>Scale, rotate, then translate</strong><code>T &times; R &times; S</code><output id="trs">-</output></div>
-        <div><strong>Scale, translate, then rotate</strong><code>R &times; T &times; S</code><output id="rts">-</output></div>
+        <div><strong>缩放 → 旋转 → 平移</strong><code>T &times; R &times; S</code><output id="trs">-</output></div>
+        <div><strong>缩放 → 平移 → 旋转</strong><code>R &times; T &times; S</code><output id="rts">-</output></div>
       </figcaption>
     </figure>
-    <p class="axes"><span style="color:#f88170">+X</span><span style="color:#82d8a5">+Y</span><span style="color:#7fb8ff">+Z</span> Center readouts are world (x, y, z).</p>
-    <p id="status" role="status">Starting WebGL...</p>
+    <p class="axes"><span style="color:#f88170">+X</span><span style="color:#82d8a5">+Y</span><span style="color:#7fb8ff">+Z</span></p>
+    <p id="status" role="status">正在启动 WebGL…</p>
   </main>
   <script type="module" src="./main.js"></script>
 </body>
