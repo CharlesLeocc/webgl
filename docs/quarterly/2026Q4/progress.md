@@ -6,7 +6,7 @@
 
 | 完成了什么 | 如何验证 | 证据链接 | 还差什么 |
 |---|---|---|---|
-| 成果页：整理矩阵与着色器的两步现场演示 | 从本地成果页进入主展示，在 Chrome 核对两种顺序的中心坐标，再固定姿态验证亮度与动态纹理改变像素。核对窄屏布局、实例化报告和原始记录链接 | [成果页](../../../2026Q4/index.html)、[三维木箱 Demo](../../../projects/threejs-lab/experiments/matrix-order/index.html)、[实例化报告](benchmarks/instancing-4200.md) | 发布后的评审访问待验证 |
+| 成果页：整理矩阵与着色器的两步现场演示并发布 | 在未登录的 Chrome 中从公开成果页进入主展示，核对两种顺序的中心坐标，再固定姿态验证亮度和动态纹理。核对公开页面素材、实例化报告、原始记录及其他入口 | [公开成果页](https://charlesleocc.github.io/webgl/2026Q4/)、[三维木箱 Demo](../../../projects/threejs-lab/experiments/matrix-order/index.html)、[实例化报告](benchmarks/instancing-4200.md) | 无 |
 | 成果页：精简光源选项，将探照灯效果归入「点光源」 | Chrome 核对两项菜单、光束半角与显示开关、重置，以及背光面无光束叠加 | [三维变换 Demo](../../../projects/threejs-lab/experiments/matrix-order/index.html)、[光源源码](../../../projects/threejs-lab/experiments/matrix-order/main.js) | 无 |
 | 成果页：修复探照灯光束叠到木箱背面的亮斑 | Chrome 固定背面视角切换光束，修复前 1023 个采样点受到明显叠加，修复后为 0。复测平移、旋转和非均匀缩放后的遮挡，并通过切换木箱投影确认地面阴影 | [三维变换 Demo](../../../projects/threejs-lab/experiments/matrix-order/index.html)、[光束遮挡源码](../../../projects/threejs-lab/experiments/matrix-order/main.js) | 无 |
 | 成果页：添加三维探照灯模式（引导实现） | Chrome 取样核对木箱同一区域移出光束后变暗，并验证光束半角调节、显示开关、光源切换、重置和 390 px 窄屏布局 | [三维变换 Demo](../../../projects/threejs-lab/experiments/matrix-order/index.html)、[探照灯与光束源码](../../../projects/threejs-lab/experiments/matrix-order/main.js) | 未单独验收独立实现 |
